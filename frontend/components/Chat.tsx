@@ -286,7 +286,7 @@ export function Chat() {
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             onKeyDown={handleQuestionKeyDown}
-            rows={2}
+            rows={1}
             maxLength={4000}
             disabled={isLoading}
           />
