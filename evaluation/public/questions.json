@@ -941,5 +941,318 @@
     "should_answer": false,
     "expected_keywords": [],
     "evidence": []
+  },
+  {
+    "id": "wu-para-zh-01",
+    "author": "wu",
+    "category": "paraphrase",
+    "language": "zh",
+    "question": "如果 PLC 本身的扫描周期太慢，跟不上编码器的高速脉冲计数，现场一般怎么解决？",
+    "rewritten_en": "How is high-speed encoder pulse counting handled when a PLC's own scan cycle is too slow?",
+    "should_answer": true,
+    "expected_keywords": [
+      "counter|计数",
+      "module|模块"
+    ],
+    "evidence": [
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "counter modules for use with shaft encoders, are used where the scan time would be too long to reliably count pulses"
+      }
+    ]
+  },
+  {
+    "id": "wu-para-en-02",
+    "author": "wu",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "When a Modbus slave receives a corrupted message that fails its CRC or parity check, what does it send back to the master?",
+    "should_answer": true,
+    "expected_keywords": [
+      "not respond|no response|nothing|not send|no reply|ignore|discard|timeout|time out"
+    ],
+    "evidence": [
+      {
+        "source": "Modbus.md",
+        "quote": "detect an error on the communication channel (e.g parity, LRC, CRC), server will not response anything to the client"
+      }
+    ]
+  },
+  {
+    "id": "wu-para-zh-03",
+    "author": "wu",
+    "category": "paraphrase",
+    "language": "zh",
+    "question": "明明二维码的破损面积远小于 30% 的纠错上限，为什么读码器有时候还是完全扫不出来？",
+    "rewritten_en": "Why can a QR code fail to scan even when the damaged area is well below its 30% error-correction limit?",
+    "should_answer": true,
+    "expected_keywords": [
+      "finder pattern|定位|寻像|corner|角落|角上"
+    ],
+    "evidence": [
+      {
+        "source": "QR_code.md",
+        "quote": "if damage obliterates one of the corner finder patterns, standard scanners will fail to orient the QR code"
+      }
+    ]
+  },
+  {
+    "id": "wu-para-mixed-04",
+    "author": "wu",
+    "category": "paraphrase",
+    "language": "mixed",
+    "question": "Profinet Class B 设备在现场更换备件时，靠什么机制能自动分配地址而不需要手动重新配置？",
+    "rewritten_en": "What mechanism lets a replacement Profinet Class B device get its address automatically, without manual reconfiguration?",
+    "should_answer": true,
+    "expected_keywords": [
+      "topology|拓扑|LLDP"
+    ],
+    "evidence": [
+      {
+        "source": "Profinet.md",
+        "quote": "If the network topology is known, automatic addressing of the nodes can be activated by their position in the topology."
+      }
+    ]
+  },
+  {
+    "id": "wu-para-en-05",
+    "author": "wu",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "Which interfaces allow industrial vision cameras to plug straight into a computer without needing a frame grabber card?",
+    "should_answer": true,
+    "expected_keywords": [
+      "FireWire",
+      "USB",
+      "Gigabit Ethernet|GigE"
+    ],
+    "evidence": [
+      {
+        "source": "Machine_vision.md",
+        "quote": "digital cameras capable of direct connections (without a framegrabber) to a computer via FireWire, USB or Gigabit Ethernet interfaces"
+      }
+    ]
+  },
+  {
+    "id": "wu-cross-zh-01",
+    "author": "wu",
+    "category": "cross_doc",
+    "language": "zh",
+    "question": "安全 PLC 衡量安全等级的标准叫什么？通过 Profinet 的 Profisafe 通信最高可以支持到该标准的第几级？",
+    "rewritten_en": "What standard measures the safety level of safety PLCs, and up to what level does Profisafe over Profinet support it?",
+    "should_answer": true,
+    "expected_keywords": [
+      "SIL|Safety Integrity Level|安全完整性等级",
+      "SIL 3|SIL3|SIL-3|level 3|3 级|3级|三级"
+    ],
+    "evidence": [
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "The standard of safety level is the safety integrity level (SIL)."
+      },
+      {
+        "source": "Profinet.md",
+        "quote": "used in safety-related automation tasks up to Safety Integrity Level 3 (SIL)"
+      }
+    ]
+  },
+  {
+    "id": "wu-cross-en-02",
+    "author": "wu",
+    "category": "cross_doc",
+    "language": "en",
+    "question": "Which error-correction algorithm is shared by QR codes and Data Matrix ECC 200, and what maximum percentage of damage can Data Matrix ECC 200 still recover from?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Reed-Solomon|Reed–Solomon|里德",
+      "30%|30 percent"
+    ],
+    "evidence": [
+      {
+        "source": "QR_code.md",
+        "quote": "QR codes incorporate Reed–Solomon error correction to ensure that the code remains readable"
+      },
+      {
+        "source": "Data_Matrix.md",
+        "quote": "ECC 200 allows the routine reconstruction of the entire encoded data string when the symbol has sustained 30% damage"
+      }
+    ]
+  },
+  {
+    "id": "wu-cross-mixed-03",
+    "author": "wu",
+    "category": "cross_doc",
+    "language": "mixed",
+    "question": "Modbus 协议本身是否提供防未授权指令的安全机制？相比之下，OPC UA 的身份认证（authentication）专门使用什么证书？",
+    "rewritten_en": "Does the Modbus protocol itself provide security against unauthorized commands, and what certificates does OPC UA use exclusively for authentication?",
+    "should_answer": true,
+    "expected_keywords": [
+      "no security|not provide|没有提供|不提供|没有安全|无安全|没有任何安全",
+      "X.509"
+    ],
+    "evidence": [
+      {
+        "source": "Modbus.md",
+        "quote": "Modbus protocol itself provides no security against unauthorized commands or interception of data."
+      },
+      {
+        "source": "OPC_Unified_Architecture.md",
+        "quote": "The authentication uses X.509 certificates exclusively."
+      }
+    ]
+  },
+  {
+    "id": "wu-cross-zh-04",
+    "author": "wu",
+    "category": "cross_doc",
+    "language": "zh",
+    "question": "2010 年 6 月曝光、让行业开始重视 PLC 安全的蠕虫病毒叫什么？它具体攻击的是哪款 SCADA 系统？",
+    "rewritten_en": "What computer worm discovered in June 2010 brought attention to PLC security, and which SCADA system did it attack?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Stuxnet|震网",
+      "WinCC|PCS 7|Siemens|西门子"
+    ],
+    "evidence": [
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "Prior to the discovery of the Stuxnet computer worm in June 2010, the security of PLCs received little attention."
+      },
+      {
+        "source": "SCADA.md",
+        "quote": "malware that attacks SCADA systems (Siemens' WinCC/PCS 7 systems)"
+      }
+    ]
+  },
+  {
+    "id": "wu-num-zh-01",
+    "author": "wu",
+    "category": "numeric",
+    "language": "zh",
+    "question": "一条 Modbus 串口总线上最多可以连接多少个从站（slave）设备？",
+    "rewritten_en": "What is the maximum number of slave devices allowed on a Modbus serial line bus?",
+    "should_answer": true,
+    "expected_keywords": [
+      "247"
+    ],
+    "evidence": [
+      {
+        "source": "Modbus.md",
+        "quote": "A serial bus for Modbus over Serial Line can have a maximum of 247 slaves communicating with one master."
+      }
+    ]
+  },
+  {
+    "id": "wu-num-en-02",
+    "author": "wu",
+    "category": "numeric",
+    "language": "en",
+    "question": "What is the maximum switching time of Profinet's Media Redundancy Protocol (MRP) in a ring topology?",
+    "should_answer": true,
+    "expected_keywords": [
+      "50 ms|50ms|50 millisecond|50 毫秒"
+    ],
+    "evidence": [
+      {
+        "source": "Profinet.md",
+        "quote": "ring topology with a switching time of less than 50 ms"
+      }
+    ]
+  },
+  {
+    "id": "wu-num-mixed-03",
+    "author": "wu",
+    "category": "numeric",
+    "language": "mixed",
+    "question": "Code 128 条码左右两侧的 quiet zone 最小宽度要求是多少？",
+    "rewritten_en": "What is the minimum required width of the quiet zone on the left and right sides of a Code 128 barcode?",
+    "should_answer": true,
+    "expected_keywords": [
+      "10x|10 x|10 times|10倍|10 倍|十倍"
+    ],
+    "evidence": [
+      {
+        "source": "Code_128.md",
+        "quote": "The minimum width of the quiet zone to the left and right of the Code 128 is 10x"
+      }
+    ]
+  },
+  {
+    "id": "wu-direct-zh-01",
+    "author": "wu",
+    "category": "direct",
+    "language": "zh",
+    "question": "在 IEC 61131-3 标准的第三版中，哪一种 PLC 编程语言被废弃（deprecated）了？",
+    "rewritten_en": "Which PLC programming language was deprecated in the third edition of the IEC 61131-3 standard?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Instruction List|指令表|指令列表"
+    ],
+    "evidence": [
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "Instruction List was deprecated in the third edition of the standard."
+      }
+    ]
+  },
+  {
+    "id": "wu-direct-en-02",
+    "author": "wu",
+    "category": "direct",
+    "language": "en",
+    "question": "What is the most commonly used method for 3D imaging in machine vision?",
+    "should_answer": true,
+    "expected_keywords": [
+      "triangulation|三角测量"
+    ],
+    "evidence": [
+      {
+        "source": "Machine_vision.md",
+        "quote": "The most commonly used method for 3D imaging is scanning based triangulation"
+      }
+    ]
+  },
+  {
+    "id": "wu-none-zh-01",
+    "author": "wu",
+    "category": "no_answer",
+    "language": "zh",
+    "question": "西门子 S7-1500 PLC 的 Profinet 接口最多支持连接多少个 IO-Device？",
+    "rewritten_en": "How many IO-Devices can a Siemens S7-1500 PLC Profinet interface support at most?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "wu-none-en-02",
+    "author": "wu",
+    "category": "no_answer",
+    "language": "en",
+    "question": "What termination resistor value is required at both ends of an RS-485 bus for Modbus RTU?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "wu-none-mixed-03",
+    "author": "wu",
+    "category": "no_answer",
+    "language": "mixed",
+    "question": "基恩士（Keyence）SR-X 系列读码器的 IP 防护等级是多少？",
+    "rewritten_en": "What is the IP ingress protection rating of the Keyence SR-X series barcode reader?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "wu-none-zh-04",
+    "author": "wu",
+    "category": "no_answer",
+    "language": "zh",
+    "question": "在机器视觉打光选型中，检测反光金属表面划痕应该优先选用哪种光源？",
+    "rewritten_en": "In machine vision lighting selection, which type of illumination should be used to inspect scratches on reflective metal surfaces?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
   }
 ]

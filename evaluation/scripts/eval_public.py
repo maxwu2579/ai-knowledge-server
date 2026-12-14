@@ -263,6 +263,14 @@ def metrics_table(groups: list[tuple[str, list[dict]]]) -> list[str]:
     return lines
 
 
+BLIND_AUTHOR = "wu"  # written by the project author, frozen in git before the first run
+
+
+def author_groups(rows: list[dict]) -> list[tuple[str, list[dict]]]:
+    authors = sorted({r["author"] or "unknown" for r in rows})
+    return [(f"author: {a}", [r for r in rows if (r["author"] or "unknown") == a]) for a in authors]
+
+
 def render_report(result: dict) -> str:
     env, rows = result["environment"], result["rows"]
     answerable = [r for r in rows if r["should_answer"]]
@@ -290,7 +298,17 @@ def render_report(result: dict) -> str:
     groups = [("all", answerable)]
     groups += [(f"category: {c}", [r for r in answerable if r["category"] == c]) for c in CATEGORIES if c != "no_answer"]
     groups += [(f"language: {l}", [r for r in answerable if r["language"] == l]) for l in LANGUAGES]
+    groups += author_groups(answerable)
     out += metrics_table(groups)
+
+    blind = [r for r in answerable if r["author"] == BLIND_AUTHOR]
+    if blind:
+        out += ["", f"### Blind set (author `{BLIND_AUTHOR}`)", "",
+                "Written by the project author without querying the system, and committed before the first run. "
+                "The other questions were drafted while the evaluation was being built.", ""]
+        bgroups = [("all", blind)]
+        bgroups += [(f"category: {c}", [r for r in blind if r["category"] == c]) for c in CATEGORIES if c != "no_answer"]
+        out += metrics_table([(n, g) for n, g in bgroups if g])
 
     out += ["", "## Questions with no answer in the corpus", "",
             "Refusal is decided by the LLM, so it is measured in the end-to-end run. Here we only report whether the "
@@ -424,6 +442,10 @@ def render_e2e_report(result: dict) -> str:
            f"| answerable | {rate(ans)} |", f"| no answer (correct refusal) | {rate(una)} |", f"| all | {rate(rows)} |"]
     out += [f"| category: {c} | {rate([r for r in rows if r['category'] == c])} |" for c in CATEGORIES]
     out += [f"| language: {l} | {rate([r for r in rows if r['language'] == l])} |" for l in LANGUAGES]
+    for name, group in author_groups(rows):
+        g_ans = [r for r in group if r["should_answer"]]
+        g_una = [r for r in group if not r["should_answer"]]
+        out.append(f"| {name} | {rate(group)} (answerable {rate(g_ans)}, no answer {rate(g_una)}) |")
     false_refusals = [r for r in ans if r["refused"]]
     leaked = [r for r in una if not r["refused"]]
     out += ["",
