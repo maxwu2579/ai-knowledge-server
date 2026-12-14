@@ -135,6 +135,39 @@ textarea {
   opacity: 0.45;
 }
 
+.kb-picker {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kb-picker select {
+  max-width: 320px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.kb-picker select option {
+  background: var(--panel);
+  color: var(--text);
+}
+
+.kb-picker select:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.welcome-state p.kb-description {
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
 .messages {
   flex: 1;
   padding: 28px;
@@ -387,6 +420,18 @@ textarea {
 
   .message {
     width: 92%;
+  }
+
+  .chat-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .kb-picker > span {
+    display: none;
+  }
+
+  .kb-picker select {
+    max-width: 200px;
   }
 
   .composer {

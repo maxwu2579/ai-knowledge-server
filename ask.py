@@ -21,7 +21,7 @@ from pathlib import Path
 
 import httpx
 
-from store import search, stats
+from store import DEFAULT_KB, search, stats
 
 from langfuse import get_client, observe
 
@@ -223,13 +223,13 @@ def rewrite_query(question: str) -> str:
 
 
 @observe(name="knowledge-base-stats")
-def get_knowledge_base_stats():
-    return stats()
+def get_knowledge_base_stats(kb: str = DEFAULT_KB):
+    return stats(kb)
 
 
 @observe(name="retrieval")
-def retrieve(query: str, top_k: int) -> list[dict]:
-    hits = search(query, top_k=top_k)
+def retrieve(query: str, top_k: int, kb: str = DEFAULT_KB) -> list[dict]:
+    hits = search(query, top_k=top_k, kb=kb)
     get_client().update_current_span(
         metadata={"requested_top_k": top_k, "final_source_count": len(hits)}
     )
@@ -250,19 +250,19 @@ def generate_answer(user_msg: str) -> str:
 # ---------------------------------------------------------------------------
 
 @observe(name="rag-query")
-def ask(question: str, top_k: int = 5) -> dict:
+def ask(question: str, top_k: int = 5, kb: str = DEFAULT_KB) -> dict:
     """
     检索 + 生成答案。返回 {"answer": str, "sources": list[dict]}。
 
     流程：中文问题先自动改写为英文检索查询（一次 DeepSeek 调用），
-    再用改写后的查询检索，最后用原始问题生成答案（第二次调用，
+    再用改写后的查询在 kb 指定的知识库里检索，最后用原始问题生成答案（第二次调用，
     答案语言跟随提问语言）。英文问题跳过改写。
     改写失败/超时/返回空字符串时回退用原问题检索，不会让 /query 失败。
 
     可能抛出的异常（回答阶段）：
         LLMAuthError, LLMRateLimitError, LLMServerError, LLMConnectionError
     """
-    db_info = get_knowledge_base_stats()
+    db_info = get_knowledge_base_stats(kb)
     response_language = get_response_language(question)
     rewrite_occurred = contains_chinese(question)
 
@@ -294,7 +294,7 @@ def ask(question: str, top_k: int = 5) -> dict:
             pass  # 改写失败不阻塞 /query，回退用原问题检索
 
     # ---- 检索 ---------------------------------------------------------------
-    hits: list[dict] = retrieve(search_query, top_k)
+    hits: list[dict] = retrieve(search_query, top_k, kb)
 
     if not hits:
         # DB 有数据但没有一段通过相关性阈值

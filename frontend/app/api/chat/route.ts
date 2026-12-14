@@ -44,6 +44,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ detail: "Question is required." }, { status: 400 });
   }
 
+  // Only the id is forwarded; FastAPI checks it against its own whitelist.
+  const kb = isRecord(body) && typeof body.kb === "string" && body.kb ? body.kb : undefined;
+
   const fastApiUrl = process.env.FASTAPI_URL?.trim().replace(/\/+$/, "");
   if (!fastApiUrl) {
     return NextResponse.json(
@@ -56,7 +59,7 @@ export async function POST(request: Request) {
     const upstreamResponse = await fetch(`${fastApiUrl}/query`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify(kb ? { question, kb } : { question }),
       cache: "no-store",
     });
 

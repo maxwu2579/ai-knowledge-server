@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 
-import type { ChatMessage, FastApiQueryResponse, SourceInfo } from "@/types/chat";
+import type { ChatMessage, FastApiQueryResponse, KnowledgeBase, SourceInfo } from "@/types/chat";
+
+const KB_STORAGE_KEY = "max.selectedKb";
 
 interface SourceGroup {
   key: string;
@@ -50,7 +52,49 @@ export function Chat() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [knowledgeBases, setKnowledgeBases] = useState<KnowledgeBase[]>([]);
+  const [selectedKb, setSelectedKb] = useState("default");
   const messagesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadKnowledgeBases() {
+      try {
+        const response = await fetch("/api/knowledge-bases");
+        const payload: unknown = await response.json();
+        if (!response.ok || !Array.isArray(payload) || cancelled) {
+          return;
+        }
+        const list = payload as KnowledgeBase[];
+        setKnowledgeBases(list);
+        const saved = window.localStorage.getItem(KB_STORAGE_KEY);
+        if (saved && list.some((kb) => kb.id === saved)) {
+          setSelectedKb(saved);
+        }
+      } catch {
+        // The list is optional: without it, questions go to the default knowledge base.
+      }
+    }
+
+    void loadKnowledgeBases();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const currentKb = knowledgeBases.find((kb) => kb.id === selectedKb);
+
+  function changeKnowledgeBase(kbId: string) {
+    if (isLoading || kbId === selectedKb) {
+      return;
+    }
+    // Answers come from one knowledge base, so switching starts a new conversation.
+    setSelectedKb(kbId);
+    window.localStorage.setItem(KB_STORAGE_KEY, kbId);
+    setMessages([]);
+    setError(null);
+  }
 
   useEffect(() => {
     const messagesElement = messagesRef.current;
@@ -107,7 +151,7 @@ export function Chat() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: trimmedQuestion }),
+        body: JSON.stringify({ question: trimmedQuestion, kb: selectedKb }),
       });
 
       const payload: unknown = await response.json();
@@ -144,6 +188,22 @@ export function Chat() {
     <div className="chat-body">
       <div className="chat-toolbar">
         <span>{messages.length > 0 ? `${messages.length} messages` : "New conversation"}</span>
+        {knowledgeBases.length > 0 ? (
+          <label className="kb-picker">
+            <span>Knowledge base</span>
+            <select
+              value={selectedKb}
+              onChange={(event) => changeKnowledgeBase(event.target.value)}
+              disabled={isLoading}
+            >
+              {knowledgeBases.map((kb) => (
+                <option key={kb.id} value={kb.id}>
+                  {kb.name} · {kb.chunks} chunks{kb.read_only ? " · read-only" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <button type="button" onClick={startNewChat} disabled={isLoading || messages.length === 0}>
           + New Chat
         </button>
@@ -155,6 +215,11 @@ export function Chat() {
             <span aria-hidden="true">✦</span>
             <h2>Ask your knowledge base</h2>
             <p>Enter a question in Chinese or English. The answer will include the retrieved sources.</p>
+            {currentKb ? (
+              <p className="kb-description">
+                Searching <strong>{currentKb.name}</strong>: {currentKb.description}
+              </p>
+            ) : null}
           </div>
         ) : (
           messages.map((message) => (
