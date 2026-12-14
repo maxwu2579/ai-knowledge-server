@@ -1,0 +1,245 @@
+{
+  "generated": "2026-12-14T05:57:40+00:00",
+  "environment": {
+    "commit": "7ec61cc",
+    "python": "3.12.10",
+    "machine": "Windows 11 / Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_loaded": true,
+    "threshold": 0.85,
+    "recall_limit": 10,
+    "corpus_files": 15,
+    "chunks": 900,
+    "cold_vector_ms": 54.3,
+    "cold_rerank_ms": 17451.8
+  },
+  "rows": [
+    {
+      "id": "ex-direct-en-01",
+      "author": "example",
+      "category": "direct",
+      "language": "en",
+      "question": "How many symbols does Code 128 include?",
+      "query": "How many symbols does Code 128 include?",
+      "should_answer": true,
+      "candidates": 10,
+      "best_distance": 0.2663,
+      "ranks": {
+        "vector": [
+          3
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Code_128.md",
+          "distance": 0.2743,
+          "text": "### Subtypes Code 128 includes 108 symbols: 103 data symbols, 3 start symbols, and 2 stop symbols. Each symbol consists of three black bars and three white spac"
+        },
+        {
+          "source": "Code_128.md",
+          "distance": 0.3672,
+          "text": "A Code 128 barcode has seven sections: Quiet zone Start symbol Encoded data Check symbol (mandatory) Stop symbol Final bar (often considered part of the stop sy"
+        },
+        {
+          "source": "Code_128.md",
+          "distance": 0.2663,
+          "text": "Despite its name, Code 128 does not have 128 distinct symbols, so it cannot represent 128 code points directly. To represent all 128 ASCII values, it shifts amo"
+        }
+      ],
+      "vector_ms": 40.92,
+      "rerank_ms": 339.0
+    },
+    {
+      "id": "ex-numeric-zh-01",
+      "author": "example",
+      "category": "numeric",
+      "language": "zh",
+      "question": "Code 128 的校验符是按多少取模计算的？",
+      "query": "What modulus is used to calculate the Code 128 check symbol?",
+      "should_answer": true,
+      "candidates": 10,
+      "best_distance": 0.2738,
+      "ranks": {
+        "vector": [
+          3
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Code_128.md",
+          "distance": 0.3004,
+          "text": "A Code 128 barcode has seven sections: Quiet zone Start symbol Encoded data Check symbol (mandatory) Stop symbol Final bar (often considered part of the stop sy"
+        },
+        {
+          "source": "Code_128.md",
+          "distance": 0.2747,
+          "text": "### Check digit calculation The check digit is a weighted modulo-103 checksum. It is calculated by summing the start code 'value' to the products of each symbol"
+        },
+        {
+          "source": "Code_128.md",
+          "distance": 0.3218,
+          "text": "# Code 128 Code 128 is a high-density linear barcode symbology defined in ISO/IEC 15417:2007. It is used for alphanumeric or numeric-only barcodes. It can encod"
+        }
+      ],
+      "vector_ms": 33.92,
+      "rerank_ms": 375.37
+    },
+    {
+      "id": "ex-paraphrase-en-01",
+      "author": "example",
+      "category": "paraphrase",
+      "language": "en",
+      "question": "What was the original purpose of the two-dimensional code created by Denso Wave?",
+      "query": "What was the original purpose of the two-dimensional code created by Denso Wave?",
+      "should_answer": true,
+      "candidates": 10,
+      "best_distance": 0.4753,
+      "ranks": {
+        "vector": [
+          8
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "QR_code.md",
+          "distance": 0.5668,
+          "text": "A QR code, short for quick-response code, is a type of two-dimensional matrix barcode invented in 1994 by Masahiro Hara of the Japanese company Denso Wave for l"
+        },
+        {
+          "source": "QR_code.md",
+          "distance": 0.5607,
+          "text": "# QR code A QR code, short for quick-response code, is a type of two-dimensional matrix barcode invented in 1994 by Masahiro Hara of the Japanese company Denso "
+        },
+        {
+          "source": "QR_code.md",
+          "distance": 0.4753,
+          "text": "### Error correction QR codes incorporate Reed–Solomon error correction to ensure that the code remains readable even if it is partially damaged. When Denso Wav"
+        }
+      ],
+      "vector_ms": 37.64,
+      "rerank_ms": 305.44
+    },
+    {
+      "id": "ex-mixed-01",
+      "author": "example",
+      "category": "direct",
+      "language": "mixed",
+      "question": "QR code 的 error correction 一共有几个等级？",
+      "query": "How many error correction levels does a QR code have?",
+      "should_answer": true,
+      "candidates": 10,
+      "best_distance": 0.21,
+      "ranks": {
+        "vector": [
+          2
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "QR_code.md",
+          "distance": 0.2285,
+          "text": "Error correction works by generating redundant mathematical backup bytes (called error correction codewords) from the original message and distributing them acr"
+        },
+        {
+          "source": "QR_code.md",
+          "distance": 0.2337,
+          "text": "As a concrete example, the Version 1 QR symbol with level L error correction consists of a single error correction block with a total of 26 code bytes (made of "
+        },
+        {
+          "source": "QR_code.md",
+          "distance": 0.246,
+          "text": "The number of data versus error correction bytes within each block depends on (i) the version (side length) of the QR symbol and (ii) the error correction level"
+        }
+      ],
+      "vector_ms": 35.44,
+      "rerank_ms": 288.55
+    },
+    {
+      "id": "ex-crossdoc-en-01",
+      "author": "example",
+      "category": "cross_doc",
+      "language": "en",
+      "question": "Which company built the first PLC, and what communication protocol did the same company later publish?",
+      "query": "Which company built the first PLC, and what communication protocol did the same company later publish?",
+      "should_answer": true,
+      "candidates": 10,
+      "best_distance": 0.3141,
+      "ranks": {
+        "vector": [
+          3,
+          null
+        ],
+        "rerank": [
+          1,
+          null
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.3386,
+          "text": "PLCs were first developed in the automobile manufacturing industry to provide flexible, rugged and easily programmable controllers which could replace hard-wire"
+        },
+        {
+          "source": "Distributed_control_system.md",
+          "distance": 0.3376,
+          "text": "The full TCP/IP standard was not implemented, but the use of Ethernet made it possible to implement the first instances of object management and global data acc"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.3877,
+          "text": ", dedicated to developing, manufacturing, selling, and servicing this new product, which they named Modicon (standing for \"modular digital controller\"). One of "
+        }
+      ],
+      "vector_ms": 35.08,
+      "rerank_ms": 288.11
+    },
+    {
+      "id": "ex-noanswer-en-01",
+      "author": "example",
+      "category": "no_answer",
+      "language": "en",
+      "question": "What is the maximum operating temperature of a Siemens S7-1200 PLC?",
+      "query": "What is the maximum operating temperature of a Siemens S7-1200 PLC?",
+      "should_answer": false,
+      "candidates": 10,
+      "best_distance": 0.5686,
+      "ranks": {
+        "vector": [],
+        "rerank": []
+      },
+      "top3_rerank": [
+        {
+          "source": "Modbus.md",
+          "distance": 0.5834,
+          "text": "## Limitations Since Modbus was designed in the late 1970s to communicate to programmable logic controllers, the number of data types is limited to those unders"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.5726,
+          "text": "## Safety PLCs Safety PLCs can be either a standalone device or safety-rated hardware and functionality added to existing controller architectures (Allen-Bradle"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.5778,
+          "text": "PLCs can range from small modular devices with tens of inputs and outputs (I/O), in a housing integral with the processor, to large rack-mounted modular devices"
+        }
+      ],
+      "vector_ms": 33.41,
+      "rerank_ms": 276.02
+    }
+  ]
+}
