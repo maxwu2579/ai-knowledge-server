@@ -1,0 +1,75 @@
+[
+  {
+    "id": "ex-direct-en-01",
+    "author": "example",
+    "category": "direct",
+    "language": "en",
+    "question": "How many symbols does Code 128 include?",
+    "should_answer": true,
+    "expected_keywords": ["108"],
+    "evidence": [
+      {"source": "Code_128.md", "quote": "Code 128 includes 108 symbols"}
+    ]
+  },
+  {
+    "id": "ex-numeric-zh-01",
+    "author": "example",
+    "category": "numeric",
+    "language": "zh",
+    "question": "Code 128 的校验符是按多少取模计算的？",
+    "rewritten_en": "What modulus is used to calculate the Code 128 check symbol?",
+    "should_answer": true,
+    "expected_keywords": ["103"],
+    "evidence": [
+      {"source": "Code_128.md", "quote": "weighted sum (modulo 103)"}
+    ]
+  },
+  {
+    "id": "ex-paraphrase-en-01",
+    "author": "example",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "What was the original purpose of the two-dimensional code created by Denso Wave?",
+    "should_answer": true,
+    "expected_keywords": ["automobile parts"],
+    "evidence": [
+      {"source": "QR_code.md", "quote": "for labelling automobile parts"}
+    ]
+  },
+  {
+    "id": "ex-mixed-01",
+    "author": "example",
+    "category": "direct",
+    "language": "mixed",
+    "question": "QR code 的 error correction 一共有几个等级？",
+    "rewritten_en": "How many error correction levels does a QR code have?",
+    "should_answer": true,
+    "expected_keywords": ["four"],
+    "evidence": [
+      {"source": "QR_code.md", "quote": "defines four selectable levels of error correction"}
+    ]
+  },
+  {
+    "id": "ex-crossdoc-en-01",
+    "author": "example",
+    "category": "cross_doc",
+    "language": "en",
+    "question": "Which company built the first PLC, and what communication protocol did the same company later publish?",
+    "should_answer": true,
+    "expected_keywords": ["Modicon", "Modbus"],
+    "evidence": [
+      {"source": "Programmable_logic_controller.md", "quote": "the first PLC, the Modicon 084, for General Motors in 1968"},
+      {"source": "Modbus.md", "quote": "originally published in 1979 by Modicon"}
+    ]
+  },
+  {
+    "id": "ex-noanswer-en-01",
+    "author": "example",
+    "category": "no_answer",
+    "language": "en",
+    "question": "What is the maximum operating temperature of a Siemens S7-1200 PLC?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  }
+]
