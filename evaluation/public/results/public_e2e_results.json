@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-14T06:12:43+00:00",
+  "generated": "2026-12-14T07:06:34+00:00",
   "model": "deepseek-v4-flash",
   "base_url": "https://api.deepseek.com/v1",
-  "commit": "19341af",
+  "commit": "7c1babb",
   "rows": [
     {
       "id": "ex-direct-en-01",
@@ -16,13 +16,14 @@
         "108": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Code_128.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 11777.3
+      "latency_ms": 14400.3,
+      "label_note": ""
     },
     {
       "id": "ex-numeric-zh-01",
@@ -31,18 +32,19 @@
       "language": "zh",
       "question": "Code 128 的校验符是按多少取模计算的？",
       "should_answer": true,
-      "answer": "Code 128 的校验符是按模 103（modulo 103）计算的：校验符由所有符号的加权和按模 103 归约得出 [Code_128.md p.1]。具体而言，就是把起始码的“值”加上各符号“值”与其位置权重乘积之和，再将这个总和按模 103 取余 [Code_128.md p.1]。",
+      "answer": "Code 128 的校验符是按 **模 103（modulo 103）** 计算的：[Code_128.md p.1]",
       "keyword_hits": {
         "103": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Code_128.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2875.9
+      "latency_ms": 49395.6,
+      "label_note": ""
     },
     {
       "id": "ex-paraphrase-en-01",
@@ -51,18 +53,19 @@
       "language": "en",
       "question": "What was the original purpose of the two-dimensional code created by Denso Wave?",
       "should_answer": true,
-      "answer": "The original purpose was to label automobile parts and track automotive components through manufacturing plants. It was invented in 1994 by Masahiro Hara of Denso Wave for labelling automobile parts [QR_code.md p.1], and Denso Wave developed it for tracking automotive components through manufacturing plants [QR_code.md p.1].",
+      "answer": "The original purpose was to label automobile parts [QR_code.md p.1] and to track automotive components through manufacturing plants [QR_code.md p.1].",
       "keyword_hits": {
         "automobile parts": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "QR_code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1409.5
+      "latency_ms": 2843.4,
+      "label_note": ""
     },
     {
       "id": "ex-mixed-01",
@@ -71,18 +74,19 @@
       "language": "mixed",
       "question": "QR code 的 error correction 一共有几个等级？",
       "should_answer": true,
-      "answer": "QR code 的 error correction 一共有四个可选等级（four selectable levels of error correction）[QR_code.md p.1]。",
+      "answer": "QR code 标准定义了 **4 个**可选级别的 error correction（错误纠正）等级 [QR_code.md p.1]。",
       "keyword_hits": {
-        "four": true
+        "four|4": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "QR_code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2443.6
+      "latency_ms": 4916.4,
+      "label_note": "Keyword widened from \"four\" to \"four|4\" after the blind-set run, where the Chinese answer said \"4 个\"; the answer was correct."
     },
     {
       "id": "ex-crossdoc-en-01",
@@ -91,20 +95,21 @@
       "language": "en",
       "question": "Which company built the first PLC, and what communication protocol did the same company later publish?",
       "should_answer": true,
-      "answer": "Modicon built the first PLC—the Modicon 084, invented by Dick Morley for General Motors in 1968 [Programmable_logic_controller.md p.1]. The same company later created **Modbus**, a data communications protocol used with its PLCs [Programmable_logic_controller.md p.1].",
+      "answer": "The context states that Dick Morley is credited with inventing the first PLC, the Modicon 084, for General Motors in 1968 [Programmable_logic_controller.md p.1]. It also states that Modicon created Modbus, a data communications protocol used with its PLCs [Programmable_logic_controller.md p.1]. Therefore, the protocol associated with the same company is **Modbus**.",
       "keyword_hits": {
         "Modicon": true,
         "Modbus": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Distributed_control_system.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2322.0
+      "latency_ms": 4352.7,
+      "label_note": ""
     },
     {
       "id": "ex-noanswer-en-01",
@@ -113,17 +118,18 @@
       "language": "en",
       "question": "What is the maximum operating temperature of a Siemens S7-1200 PLC?",
       "should_answer": false,
-      "answer": "The answer cannot be found in the provided documents.",
+      "answer": "The answer cannot be found in the provided documents. The context mentions only that PLCs \"can be designed for many arrangements of digital and analog I/O, extended temperature ranges, immunity to electrical noise, and resistance to vibration and impact\" [Programmable_logic_controller.md p.1], but it does not specify a maximum operating temperature for the Siemens S7-1200 PLC.",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
-        "Programmable_logic_controller.md",
-        "SCADA.md"
+        "Modbus.md",
+        "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1731.9
+      "latency_ms": 3274.4,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-01",
@@ -132,19 +138,20 @@
       "language": "en",
       "question": "Who is credited with inventing the first PLC?",
       "should_answer": true,
-      "answer": "Dick Morley is credited with inventing the first PLC, the Modicon 084, for General Motors in 1968. [Programmable_logic_controller.md p.1]",
+      "answer": "Dick Morley is credited with inventing the first PLC, the Modicon 084, for General Motors in 1968 [Programmable_logic_controller.md p.1].",
       "keyword_hits": {
         "Morley": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Distributed_control_system.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1477.9
+      "latency_ms": 2586.3,
+      "label_note": ""
     },
     {
       "id": "cd-direct-zh-02",
@@ -153,19 +160,20 @@
       "language": "zh",
       "question": "梯形图（ladder logic）这个名字是怎么来的？",
       "should_answer": true,
-      "answer": "梯形图（ladder logic）这个名字来源于一个观察：用这种语言编写的程序看起来像梯子，有两条竖直的导轨，中间是一系列水平的横档（rungs）。[Ladder_logic.md p.1]",
+      "answer": "提供的文档没有说明“梯形图（ladder logic）”这个名字的由来，因此无法从这些材料中找到答案。\n\n文档中只提到：梯形图是一种图形化编程语言，外观类似用机电继电器搭建的系统原理图 [Programmable_logic_controller.md p.1]；并且梯形图中的“rung”（梯级）代表一条规则 [Ladder_logic.md p.1]，但并未解释名称本身的来源。",
       "keyword_hits": {
-        "rail|轨|竖": true
+        "rail|轨|竖": false
       },
       "refused": false,
+      "passed": false,
       "source_hit": true,
       "returned_sources": [
         "Ladder_logic.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2645.5
+      "latency_ms": 9319.7,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-03",
@@ -174,19 +182,20 @@
       "language": "en",
       "question": "Which IEC standard defines the other PLC programming languages besides ladder logic?",
       "should_answer": true,
-      "answer": "IEC 61131-3 defines the other PLC programming languages besides ladder logic, including two textual languages (Structured Text and Instruction List) and three graphical languages (ladder logic, function block diagram, and sequential function chart) [Programmable_logic_controller.md p.1]. Ladder logic and other forms are also described as standardized in IEC 61131-3 [Ladder_logic.md p.1].",
+      "answer": "IEC 61131-3 defines the other PLC programming languages besides ladder logic. It defines two textual languages (Structured Text and Instruction List) and three graphical languages (ladder logic, function block diagram, and sequential function chart), and ladder logic itself was later standardized in IEC 61131-3. [Programmable_logic_controller.md p.1] [Ladder_logic.md p.1]",
       "keyword_hits": {
         "61131-3": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Ladder_logic.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1877.5
+      "latency_ms": 3229.2,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-04",
@@ -195,20 +204,21 @@
       "language": "en",
       "question": "Who invented the barcode?",
       "should_answer": true,
-      "answer": "The barcode was invented by Norman Joseph Woodland and Bernard Silver and patented in the US in 1952 [Barcode.md p.1].",
+      "answer": "The barcode was invented by Norman Joseph Woodland and Bernard Silver [Barcode.md p.1].",
       "keyword_hits": {
         "Woodland": true,
         "Silver": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Barcode.md",
         "Universal_Product_Code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1284.5
+      "latency_ms": 2546.4,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-05",
@@ -217,18 +227,19 @@
       "language": "en",
       "question": "Which organization assigns the digits used in UPC and EAN barcodes?",
       "should_answer": true,
-      "answer": "The international GS1 organisation assigns the digits used for both the UPC and the related International Article Number (EAN) barcode [Universal_Product_Code.md p.1].",
+      "answer": "The international GS1 organisation assigns the digits used for both UPC and the related EAN barcode [Universal_Product_Code.md p.1].",
       "keyword_hits": {
         "GS1": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Universal_Product_Code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1435.7
+      "latency_ms": 2735.0,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-06",
@@ -237,20 +248,21 @@
       "language": "en",
       "question": "What are the four encoding modes of a QR code?",
       "should_answer": true,
-      "answer": "The four standardized modes of encoding used by QR codes are numeric, alphanumeric, byte or binary, and kanji [QR_code.md p.1].",
+      "answer": "The four standardized encoding modes are numeric, alphanumeric, byte or binary, and kanji [QR_code.md p.1].",
       "keyword_hits": {
         "numeric": true,
         "alphanumeric": true,
         "kanji": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "QR_code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1080.9
+      "latency_ms": 2057.1,
+      "label_note": ""
     },
     {
       "id": "cd-direct-zh-07",
@@ -259,18 +271,19 @@
       "language": "zh",
       "question": "Data Matrix 的定位图形（finder pattern）是什么形状？",
       "should_answer": true,
-      "answer": "Data Matrix 的定位图形（finder pattern）由两条相邻的实心边构成“L”形。[Data_Matrix.md p.1]",
+      "answer": "Data Matrix 的定位图形（finder pattern）由两条相邻的实心边框构成，呈 “L” 形。[Data_Matrix.md p.1]",
       "keyword_hits": {
         "L": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Data_Matrix.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2308.0
+      "latency_ms": 4020.8,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-08",
@@ -279,18 +292,19 @@
       "language": "en",
       "question": "Which organization maintains and supports the Profinet standard?",
       "should_answer": true,
-      "answer": "Profibus & Profinet International maintains and supports the Profinet standard [Profinet.md p.1].",
+      "answer": "The Profinet standard is maintained and supported by Profibus & Profinet International, an umbrella organization headquartered in Karlsruhe, Germany [Profinet.md p.1].",
       "keyword_hits": {
         "Profibus & Profinet International|Profibus and Profinet International": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Profinet.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1310.2
+      "latency_ms": 2648.1,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-09",
@@ -299,18 +313,19 @@
       "language": "en",
       "question": "Which organization manages the EtherNet/IP and CIP technologies?",
       "should_answer": true,
-      "answer": "ODVA, Inc. manages the EtherNet/IP and CIP technologies [EtherNet_IP.md p.1].",
+      "answer": "The EtherNet/IP and CIP technologies are managed by **ODVA, Inc.**, a global trade and standards development organization founded in 1995 with over 300 corporate members [EtherNet_IP.md p.1].",
       "keyword_hits": {
         "ODVA": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "EtherNet_IP.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1023.6
+      "latency_ms": 3279.6,
+      "label_note": ""
     },
     {
       "id": "cd-direct-mixed-10",
@@ -319,19 +334,20 @@
       "language": "mixed",
       "question": "OPC UA 支持哪两种 communication pattern？",
       "should_answer": true,
-      "answer": "OPC UA 支持两种通信模式：客户端-服务器（client-server）和发布-订阅（publish-subscribe）[OPC_Unified_Architecture.md p.1]。",
+      "answer": "OPC UA 支持两种通信模式：客户端-服务器（client-server）模式和发布-订阅（publish-subscribe）模式 [OPC_Unified_Architecture.md p.1]。",
       "keyword_hits": {
         "client-server|客户端": true,
         "publish-subscribe|发布": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "OPC_Unified_Architecture.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2049.1
+      "latency_ms": 4693.3,
+      "label_note": ""
     },
     {
       "id": "cd-direct-en-11",
@@ -340,18 +356,19 @@
       "language": "en",
       "question": "In Modbus terminology, what is a single-bit physical output called?",
       "should_answer": true,
-      "answer": "A single-bit physical output is called a **coil** [Modbus.md p.1].",
+      "answer": "A single-bit physical output is called a coil [Modbus.md p.1].",
       "keyword_hits": {
         "coil": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Modbus.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1205.2
+      "latency_ms": 2175.6,
+      "label_note": ""
     },
     {
       "id": "cd-direct-zh-12",
@@ -360,18 +377,19 @@
       "language": "zh",
       "question": "OCR 属于哪些研究领域？",
       "should_answer": true,
-      "answer": "OCR 属于模式识别、人工智能和计算机视觉的研究领域。[Optical_character_recognition.md p.1]",
+      "answer": "根据提供的文档，OCR 是模式识别、人工智能和计算机视觉领域的研究方向 [Optical_character_recognition.md p.1]。",
       "keyword_hits": {
         "模式识别|pattern recognition": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Optical_character_recognition.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1875.4
+      "latency_ms": 8021.8,
+      "label_note": ""
     },
     {
       "id": "cd-para-en-01",
@@ -380,18 +398,19 @@
       "language": "en",
       "question": "Which carmaker was the very first programmable controller built for?",
       "should_answer": true,
-      "answer": "General Motors [Programmable_logic_controller.md p.1].",
+      "answer": "The first programmable logic controller (the Modicon 084) was built for **General Motors** in 1968 [Programmable_logic_controller.md p.1].",
       "keyword_hits": {
         "General Motors": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1275.5
+      "latency_ms": 2833.2,
+      "label_note": ""
     },
     {
       "id": "cd-para-zh-02",
@@ -400,18 +419,19 @@
       "language": "zh",
       "question": "PLC 当初是为了取代什么而发明的？",
       "should_answer": true,
-      "answer": "PLC 最初是为了取代**继电器逻辑系统（relay logic systems）**而发明的，尤其是硬接线的继电器逻辑系统。[Programmable_logic_controller.md p.1]",
+      "answer": "PLC 最初是为了取代继电器逻辑系统（relay logic systems）而发明的[Programmable_logic_controller.md p.1]。\n\n具体来说，它被开发用来替代由继电器、凸轮定时器、鼓式顺序器和专用闭环控制器等组成的硬接线控制逻辑，因为这类硬接线组件难以修改，变更时需要重新布线并仔细更新文档[Programmable_logic_controller.md p.1]。PLC 提供了灵活、坚固且易于编程的控制器，可取代硬接线的继电器逻辑系统[Programmable_logic_controller.md p.1]。",
       "keyword_hits": {
         "继电器|relay": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2432.5
+      "latency_ms": 6512.4,
+      "label_note": ""
     },
     {
       "id": "cd-para-en-03",
@@ -420,19 +440,20 @@
       "language": "en",
       "question": "Why did engineers write control programs as ladder diagrams instead of learning a language like FORTRAN?",
       "should_answer": true,
-      "answer": "Engineers used ladder diagrams so factory engineers and technicians could develop software without additional training to learn a language such as FORTRAN or another general-purpose computer language [Ladder_logic.md p.1]. Development and maintenance were also simplified because ladder logic resembled familiar relay hardware systems [Ladder_logic.md p.1]. Similarly, ladder logic was first developed because programmable logic controllers were intended to be used by engineers without a programming background, and it resembles the schematic diagram of a system built with electromechanical relays [Programmable_logic_controller.md p.1].",
+      "answer": "Engineers used ladder diagrams so factory engineers and technicians could develop software **without additional training to learn a language such as FORTRAN or another general-purpose computer language** [Ladder_logic.md p.1]. Development and maintenance were simplified because ladder logic resembled familiar relay hardware systems [Ladder_logic.md p.1]. Ladder logic was also developed as a graphical programming language for engineers without a programming background and resembles the schematic diagram of a system built with electromechanical relays [Programmable_logic_controller.md p.1].",
       "keyword_hits": {
         "training": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Ladder_logic.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1900.2
+      "latency_ms": 4423.3,
+      "label_note": ""
     },
     {
       "id": "cd-para-en-04",
@@ -441,19 +462,20 @@
       "language": "en",
       "question": "What gave the inventors the idea for the thin and thick bar pattern?",
       "should_answer": true,
-      "answer": "The thin and thick bar pattern was based on Morse code, which was extended to thin and thick bars. [Barcode.md p.1]",
+      "answer": "The thin and thick bar pattern was based on Morse code, which was extended to thin and thick bars [Barcode.md p.1].",
       "keyword_hits": {
         "Morse": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Barcode.md",
         "Universal_Product_Code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1653.0
+      "latency_ms": 3032.9,
+      "label_note": ""
     },
     {
       "id": "cd-para-zh-05",
@@ -462,18 +484,19 @@
       "language": "zh",
       "question": "为什么 DCS 里一个处理器坏了，不会让整个工厂都停下来？",
       "should_answer": true,
-      "answer": "DCS 的可靠性来自将控制处理分布到系统中的各个节点，因此可以缓解单个处理器故障的影响；如果某个处理器发生故障，只会影响工厂过程的一个部分，而不会像中央计算机故障那样影响整个流程 [Distributed_control_system.md p.1]。此外，DCS 可以配置冗余处理器来支持自动故障切换，当主处理器故障时，备用处理器会接管控制 [Distributed_control_system.md p.1]。",
+      "answer": "因为 DCS 将控制处理分布到系统的各个节点上，这种分布式结构提高了可靠性，并能缓解单个处理器故障的影响；如果一个处理器发生故障，只会影响工厂过程的一个部分，而不会像中央计算机故障那样影响整个流程。[Distributed_control_system.md p.1]",
       "keyword_hits": {
         "一部分|一个部分|部分|one section": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Distributed_control_system.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2858.4
+      "latency_ms": 5974.7,
+      "label_note": ""
     },
     {
       "id": "cd-para-en-06",
@@ -482,18 +505,19 @@
       "language": "en",
       "question": "Which board game influenced the look of the first QR code design?",
       "should_answer": true,
-      "answer": "The design was influenced by the black and white stones played on a Go board [QR_code.md p.1].",
+      "answer": "The look of the initial QR code design was influenced by the black and white stones played on a Go board [QR_code.md p.1].",
       "keyword_hits": {
         "Go": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "QR_code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 971.9
+      "latency_ms": 2304.2,
+      "label_note": ""
     },
     {
       "id": "cd-para-en-07",
@@ -502,19 +526,20 @@
       "language": "en",
       "question": "From a licensing point of view, why is Modbus attractive for factories?",
       "should_answer": true,
-      "answer": "Modbus is attractive in industrial environments because it is openly published and royalty-free [Modbus.md p.1].",
+      "answer": "Modbus is attractive from a licensing point of view because it is openly published and royalty-free [Modbus.md p.1].",
       "keyword_hits": {
         "royalty-free|royalty free": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Modbus.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1247.4
+      "latency_ms": 3235.8,
+      "label_note": ""
     },
     {
       "id": "cd-para-mixed-08",
@@ -523,19 +548,20 @@
       "language": "mixed",
       "question": "Profinet 里负责控制的设备叫什么？被控制的 field device 又叫什么？",
       "should_answer": true,
-      "answer": "在 Profinet 中，负责控制的设备称为 **IO-Controller**（IO 控制器），它负责控制自动化任务 [Profinet.md p.1]。被控制的现场设备称为 **IO-Device**（IO 设备），它是由 IO-Controller 监控和控制的现场设备，且可能由多个模块和子模块组成 [Profinet.md p.1]。此外，IO-Device 可以是 I/O 块、驱动器、传感器或执行器等多种形式 [Profinet.md p.1]。",
+      "answer": "在 Profinet 中，负责控制的设备叫 **IO-Controller**（用于控制自动化任务）；被控制的 field device 叫 **IO-Device**（由 IO-Controller 监控和控制的现场设备）[Profinet.md p.1]。",
       "keyword_hits": {
         "IO-Controller": true,
         "IO-Device": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Profinet.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2628.1
+      "latency_ms": 5353.6,
+      "label_note": ""
     },
     {
       "id": "cd-para-en-09",
@@ -544,18 +570,19 @@
       "language": "en",
       "question": "Which older Windows-only technology was OPC UA meant to move away from?",
       "should_answer": true,
-      "answer": "OPC UA was intended to provide a path forward from the original OPC communications model, specifically the Microsoft Windows-only process exchange COM/DCOM [OPC_Unified_Architecture.md p.1].",
+      "answer": "OPC UA was meant to provide a path forward from the original OPC communications model, namely the Microsoft Windows-only process exchange COM/DCOM [OPC_Unified_Architecture.md p.1].",
       "keyword_hits": {
         "DCOM": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "OPC_Unified_Architecture.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1264.0
+      "latency_ms": 2945.5,
+      "label_note": ""
     },
     {
       "id": "cd-para-en-10",
@@ -564,18 +591,19 @@
       "language": "en",
       "question": "Apart from automatic inspection, what can factories use machine vision for?",
       "should_answer": true,
-      "answer": "Besides automatic inspection, machine vision can be used for **process control** and **robot guidance** in industry [Machine_vision.md p.1]. Its primary uses are described as imaging-based automatic inspection and **sorting** and **robot guidance** [Machine_vision.md p.1], and elsewhere as automatic inspection and **industrial robot/process guidance** [Machine_vision.md p.1].",
+      "answer": "Apart from automatic inspection, factories can use machine vision for **process control** and **robot guidance** [Machine_vision.md p.1]. The context also lists **sorting** and **industrial robot/process guidance** as primary uses [Machine_vision.md p.1].",
       "keyword_hits": {
         "robot": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Machine_vision.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1874.5
+      "latency_ms": 3633.5,
+      "label_note": ""
     },
     {
       "id": "cd-num-zh-01",
@@ -584,18 +612,19 @@
       "language": "zh",
       "question": "UPC-A 条码由多少位数字组成？",
       "should_answer": true,
-      "answer": "UPC-A 条码由 12 位数字组成。[Universal_Product_Code.md p.1]",
+      "answer": "UPC-A 条码由 **12 位数字**组成。[Universal_Product_Code.md p.1]",
       "keyword_hits": {
         "12": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Universal_Product_Code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2239.8
+      "latency_ms": 4846.5,
+      "label_note": "Added alt quote: the 12-digit fact is also stated in the Encoding section, which retrieval returned first."
     },
     {
       "id": "cd-num-en-02",
@@ -604,18 +633,19 @@
       "language": "en",
       "question": "In what year was the barcode patented in the US?",
       "should_answer": true,
-      "answer": "The barcode was patented in the US in **1952** [Barcode.md p.1].",
+      "answer": "The barcode was patented in the US in 1952 [Barcode.md p.1].",
       "keyword_hits": {
         "1952": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Barcode.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1081.4
+      "latency_ms": 3009.9,
+      "label_note": ""
     },
     {
       "id": "cd-num-en-03",
@@ -624,18 +654,19 @@
       "language": "en",
       "question": "What is the largest symbol size in Data Matrix ECC 200?",
       "should_answer": true,
-      "answer": "The largest square Data Matrix ECC 200 symbol size is **144 × 144** [Data_Matrix.md p.1]. Rectangular ECC 200 symbols range up to **16 × 48** [Data_Matrix.md p.1].",
+      "answer": "The largest Data Matrix ECC 200 symbol size given is **144 × 144** (square symbols range from 10 × 10 to 144 × 144) [Data_Matrix.md p.1]. Rectangular ECC 200 symbols range from 8 × 18 to 16 × 48 [Data_Matrix.md p.1].",
       "keyword_hits": {
         "144": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Data_Matrix.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1628.6
+      "latency_ms": 2815.2,
+      "label_note": ""
     },
     {
       "id": "cd-num-zh-04",
@@ -644,19 +675,20 @@
       "language": "zh",
       "question": "一个 Data Matrix 最多能存多少个字母数字字符？",
       "should_answer": true,
-      "answer": "一个 Data Matrix 符号最多能存储 2,335 个字母数字字符。[Data_Matrix.md p.1]",
+      "answer": "一个 Data Matrix 符号最多可存储 **2,335 个字母数字字符**。[Data_Matrix.md p.1]",
       "keyword_hits": {
         "2,335|2335": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Data_Matrix.md",
         "QR_code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2170.7
+      "latency_ms": 4729.9,
+      "label_note": ""
     },
     {
       "id": "cd-num-en-05",
@@ -665,18 +697,19 @@
       "language": "en",
       "question": "What share of the industrial Ethernet market was EtherNet/IP estimated to have?",
       "should_answer": true,
-      "answer": "EtherNet/IP was estimated to have about a 30% share of the industrial Ethernet market in 2010 and 2018 [EtherNet_IP.md p.1].",
+      "answer": "EtherNet/IP was estimated to have about **30% share** of the industrial Ethernet market in **2010 and 2018** [EtherNet_IP.md p.1].",
       "keyword_hits": {
         "30": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "EtherNet_IP.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1078.2
+      "latency_ms": 2532.3,
+      "label_note": ""
     },
     {
       "id": "cd-num-en-06",
@@ -690,13 +723,14 @@
         "2006": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "OPC_Unified_Architecture.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1158.3
+      "latency_ms": 3266.1,
+      "label_note": ""
     },
     {
       "id": "cd-num-en-07",
@@ -710,14 +744,15 @@
         "8:01": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Barcode.md",
         "Universal_Product_Code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1136.2
+      "latency_ms": 2736.7,
+      "label_note": ""
     },
     {
       "id": "cd-num-en-08",
@@ -726,20 +761,21 @@
       "language": "en",
       "question": "How many corporate members does ODVA have?",
       "should_answer": true,
-      "answer": "The provided documents do not contain information on how many corporate members ODVA has.",
+      "answer": "The answer cannot be found in the provided documents. The context mentions that EtherNet/IP is under the sole control of ODVA and its members and that ODVA, Inc. manages all four CIP-based networks, but it does not state how many corporate members ODVA has [EtherNet_IP.md p.1].",
       "keyword_hits": {
         "300": false
       },
       "refused": true,
+      "passed": false,
       "source_hit": true,
       "returned_sources": [
         "Distributed_control_system.md",
         "EtherNet_IP.md",
         "Optical_character_recognition.md"
       ],
-      "passed": false,
       "error": null,
-      "latency_ms": 1534.7
+      "latency_ms": 2314.1,
+      "label_note": ""
     },
     {
       "id": "cd-num-zh-09",
@@ -748,19 +784,20 @@
       "language": "zh",
       "question": "Modbus 的权利是哪一年转交给 Modbus Organization 的？",
       "should_answer": true,
-      "answer": "根据提供的文档，Modbus 的权利是在 **2004 年**转交给 Modbus Organization 的 [Modbus.md p.1]。",
+      "answer": "2004 年，Modbus 的权利被转交给 Modbus Organization [Modbus.md p.1]。",
       "keyword_hits": {
         "2004": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Modbus.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2512.3
+      "latency_ms": 5966.3,
+      "label_note": ""
     },
     {
       "id": "cd-num-en-10",
@@ -774,13 +811,14 @@
         "20%|20 %|20 percent": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Data_Matrix.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1211.5
+      "latency_ms": 2574.3,
+      "label_note": ""
     },
     {
       "id": "cd-num-mixed-11",
@@ -789,18 +827,19 @@
       "language": "mixed",
       "question": "和 Data Matrix 有关的 US patent 5,612,524 是哪一年到期的？",
       "should_answer": true,
-      "answer": "根据提供的文档，US patent 5,612,524 于 **2007 年 11 月**到期 [Data_Matrix.md p.1]。\n\n文档原文提到：“Prior to the expiration of US patent 5,612,524 in November 2007...” [Data_Matrix.md p.1]。",
+      "answer": "根据提供的资料，US patent 5,612,524 于 2007 年 11 月到期：原文提到“Prior to the expiration of US patent 5,612,524 in November 2007” [Data_Matrix.md p.1]。",
       "keyword_hits": {
         "2007": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Data_Matrix.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 3107.0
+      "latency_ms": 4671.3,
+      "label_note": ""
     },
     {
       "id": "cd-cross-en-01",
@@ -809,19 +848,20 @@
       "language": "en",
       "question": "Which barcode made barcodes commercially successful in supermarkets, and whose proposal was chosen for its design?",
       "should_answer": true,
-      "answer": "The barcode that made barcodes commercially successful in supermarkets was the Universal Product Code barcode, adopted to automate supermarket checkout systems [Barcode.md p.1]. The provided documents do not contain information about whose proposal was chosen for its design.",
+      "answer": "The Universal Product Code barcode made barcodes commercially successful by being adopted to automate supermarket checkout systems [Barcode.md p.1]. The provided documents do not contain information about whose proposal was chosen for its design.",
       "keyword_hits": {
         "Universal Product Code|UPC": true,
         "Laurer": false
       },
       "refused": true,
+      "passed": false,
       "source_hit": true,
       "returned_sources": [
         "Barcode.md"
       ],
-      "passed": false,
       "error": null,
-      "latency_ms": 1698.8
+      "latency_ms": 3581.7,
+      "label_note": ""
     },
     {
       "id": "cd-cross-en-02",
@@ -830,20 +870,21 @@
       "language": "en",
       "question": "Which industrial Ethernet standards are managed by ODVA and by Profibus & Profinet International, respectively?",
       "should_answer": true,
-      "answer": "PROFINET is maintained and supported by Profibus & Profinet International [Profinet.md p.1]. ODVA, Inc. manages EtherNet/IP, DeviceNet, ControlNet, and CompoNet—the four networks that adapt CIP to an industrial network [EtherNet_IP.md p.1].",
+      "answer": "ODVA manages **EtherNet/IP**, which is one of the four networks that adapt CIP to an industrial network along with DeviceNet, ControlNet, and CompoNet; all of these networks are managed by ODVA, Inc. [EtherNet_IP.md p.1] Profibus & Profinet International maintains and supports **PROFINET**. [Profinet.md p.1]",
       "keyword_hits": {
         "EtherNet/IP": true,
         "Profinet": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "EtherNet_IP.md",
         "Profinet.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1947.2
+      "latency_ms": 4032.0,
+      "label_note": ""
     },
     {
       "id": "cd-cross-zh-03",
@@ -852,18 +893,19 @@
       "language": "zh",
       "question": "QR 码和 Data Matrix 都属于哪一类码？",
       "should_answer": true,
-      "answer": "提供的文档中没有关于 Data Matrix 的任何信息，因此无法找到“QR 码和 Data Matrix 都属于哪一类码”的答案。文档仅说明 QR 码是一种二维矩阵条码（two-dimensional matrix barcode）[QR_code.md p.1]。",
+      "answer": "提供的文档中没有出现 Data Matrix 的相关信息，因此无法确认两者共同所属的类别。文档仅说明 QR 码是一种二维矩阵条码（two-dimensional matrix barcode）[QR_code.md p.1]，但未提及 Data Matrix，故该问题无法在所提供的文档中找到答案。",
       "keyword_hits": {
         "二维|two-dimensional|2D": true
       },
-      "refused": true,
+      "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "QR_code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2761.3
+      "latency_ms": 6163.8,
+      "label_note": ""
     },
     {
       "id": "cd-cross-en-04",
@@ -872,21 +914,22 @@
       "language": "en",
       "question": "Which protocol is often used between a SCADA supervisory computer and remote terminal units, and which PLC maker created it?",
       "should_answer": true,
-      "answer": "The protocol often used to connect a supervisory computer with a remote terminal unit (RTU) in SCADA systems is **Modbus** [Modbus.md p.1].\n\nHowever, the provided documents do not state which PLC manufacturer created Modbus — that information cannot be found in the provided context.",
+      "answer": "The protocol often used to connect a plant/system supervisory computer with a remote terminal unit (RTU) in SCADA systems is Modbus [Modbus.md p.1]. Modbus uses serial communication lines, Ethernet, or the Internet protocol suite as a transport layer, and supports communication to and from multiple devices on the same cable or Ethernet network [Modbus.md p.1].\n\nHowever, the provided documents do not state which PLC maker created Modbus, so that part of the answer cannot be found in the provided context.",
       "keyword_hits": {
         "Modbus": true,
         "Modicon": false
       },
       "refused": false,
+      "passed": false,
       "source_hit": true,
       "returned_sources": [
         "Modbus.md",
         "Programmable_logic_controller.md",
         "SCADA.md"
       ],
-      "passed": false,
       "error": null,
-      "latency_ms": 1780.2
+      "latency_ms": 2872.2,
+      "label_note": ""
     },
     {
       "id": "cd-cross-mixed-05",
@@ -895,20 +938,21 @@
       "language": "mixed",
       "question": "GS1-128 是哪种条码的子集？UPC 的号码又是由哪个组织分配的？",
       "should_answer": true,
-      "answer": "GS1-128 是 Code 128 的子集 [Code_128.md p.1]。UPC 的号码由国际 GS1 组织（GS1 organisation）分配 [Universal_Product_Code.md p.1]。",
+      "answer": "GS1-128 是 **Code 128** 的子集 [Code_128.md p.1]。UPC 的号码由国际 **GS1** 组织分配 [Universal_Product_Code.md p.1]。",
       "keyword_hits": {
         "Code 128": true,
         "GS1": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
         "Code_128.md",
         "Universal_Product_Code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 3020.5
+      "latency_ms": 5803.6,
+      "label_note": ""
     },
     {
       "id": "cd-cross-en-06",
@@ -917,20 +961,21 @@
       "language": "en",
       "question": "At which level of a SCADA system do PLCs sit, and what kind of real-time system is a PLC?",
       "should_answer": true,
-      "answer": "PLCs sit at the subordinate control level rather than the high-level supervision level: SCADA is described as a control-system architecture for “high-level supervision,” while “real-time control logic or controller calculations” are performed by networked modules connected to field sensors and actuators [SCADA.md p.1]. PLCs are also described as operating autonomously for near-real-time control of the process using the last command from the supervisory system [SCADA.md p.1].\n\nAs for the kind of real-time system: modern PLCs generally contain a real-time operating system, such as OS-9 or VxWorks [Programmable_logic_controller.md p.1].",
+      "answer": "PLCs sit at the subordinate/field control level beneath the SCADA supervisory system: SCADA provides high-level supervision and operator interfaces, while subordinated operations such as real-time control logic and controller calculations are performed by networked modules connected to field sensors and actuators [SCADA.md p.1]. Sensors and actuators are monitored and controlled from PLCs or a DCS [SCADA.md p.1].\n\nA PLC generally contains a real-time operating system, such as OS-9 or VxWorks [Programmable_logic_controller.md p.1], and PLCs operate autonomously on near-real-time control of the process using the last command given from the supervisory system [SCADA.md p.1].",
       "keyword_hits": {
         "Level 1|level 1": false,
         "hard real-time": false
       },
       "refused": false,
+      "passed": false,
       "source_hit": true,
       "returned_sources": [
         "Programmable_logic_controller.md",
         "SCADA.md"
       ],
-      "passed": false,
       "error": null,
-      "latency_ms": 3487.7
+      "latency_ms": 8853.3,
+      "label_note": ""
     },
     {
       "id": "cd-cross-zh-07",
@@ -939,18 +984,20 @@
       "language": "zh",
       "question": "OCR 和机器视觉分别和计算机视觉是什么关系？",
       "should_answer": true,
-      "answer": "提供的文档未提及 OCR，因此无法根据这些文档确定 OCR 与计算机视觉的关系。\n\n根据文档，机器视觉作为一门系统工程学科，可以被视为不同于计算机视觉；计算机视觉是计算机科学的一种形式 [Machine_vision.md p.1]。文档还指出，近年来计算机视觉与机器视觉这两个术语已经出现更大程度的趋同 [Machine_vision.md p.1]。",
+      "answer": "根据提供的文档，两者与计算机视觉的关系如下：\n\n**OCR 与计算机视觉：** OCR 是模式识别、人工智能和计算机视觉领域的一个研究方向（“OCR is a field of research in pattern recognition, artificial intelligence and computer vision”）[Optical_character_recognition.md p.1]。也就是说，文档将计算机视觉列为 OCR 所属的研究领域之一。\n\n**机器视觉与计算机视觉：** 机器视觉作为一门系统工程学科，可以被视为与计算机视觉不同，而计算机视觉是计算机科学的一种形式（“Machine vision as a systems engineering discipline can be considered distinct from computer vision, a form of computer science”）[Machine_vision.md p.1]。不过，文档也指出，近来计算机视觉与机器视觉这两个术语已经更大程度地趋同（“In more recent times the terms computer vision and machine vision have converged to a greater degree”）[Machine_vision.md p.1]。\n\n综上，文档把计算机视觉描述为计算机科学的一种形式，而 OCR 是包含计算机视觉在内的多个研究领域中的一个研究方向；机器视觉则是一门可与计算机视觉相区别的系统工程学科，但两者近年趋于融合。",
       "keyword_hits": {
         "计算机视觉|computer vision": true
       },
       "refused": false,
+      "passed": true,
       "source_hit": true,
       "returned_sources": [
-        "Machine_vision.md"
+        "Machine_vision.md",
+        "Optical_character_recognition.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 3872.0
+      "latency_ms": 5859.7,
+      "label_note": ""
     },
     {
       "id": "cd-cross-en-08",
@@ -959,20 +1006,21 @@
       "language": "en",
       "question": "Which code was invented for labelling automobile parts, and what product carried the first UPC ever scanned at a checkout?",
       "should_answer": true,
-      "answer": "The answer cannot be found in the provided documents. The context mentions a Computer Identics scanning system installed at a General Motors (Buick) factory to identify transmissions [Barcode.md p.1], but it does not identify any code invented specifically for labelling automobile parts. It also contains no information about which product carried the first UPC ever scanned at a checkout.",
+      "answer": "The provided documents do not contain the answer to either part of the question: they do not identify a code invented specifically for labelling automobile parts, nor do they state what product carried the first UPC ever scanned at a checkout.",
       "keyword_hits": {
         "QR": false,
         "Juicy Fruit": false
       },
       "refused": true,
+      "passed": false,
       "source_hit": true,
       "returned_sources": [
         "Barcode.md",
         "Universal_Product_Code.md"
       ],
-      "passed": false,
       "error": null,
-      "latency_ms": 2171.9
+      "latency_ms": 3657.5,
+      "label_note": ""
     },
     {
       "id": "cd-none-en-01",
@@ -981,16 +1029,17 @@
       "language": "en",
       "question": "What did a Modicon 084 cost when it was first sold?",
       "should_answer": false,
-      "answer": "The context does not contain information about what a Modicon 084 cost when it was first sold.",
+      "answer": "The answer cannot be found in the provided documents. The context describes the Modicon 084 as the first PLC, built in 1969 as Bedford Associates' eighty-fourth project [Programmable_logic_controller.md p.1], but it contains no information about its price.",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1093.2
+      "latency_ms": 1940.5,
+      "label_note": ""
     },
     {
       "id": "cd-none-zh-02",
@@ -999,18 +1048,18 @@
       "language": "zh",
       "question": "三菱 FX5U PLC 最多支持多少个 I/O 点？",
       "should_answer": false,
-      "answer": "提供的文档中没有关于三菱 FX5U PLC 的信息，因此无法找到该型号最多支持多少个 I/O 点这一问题的答案。",
+      "answer": "提供的文档中没有关于三菱 FX5U PLC 的信息，因此无法从这些文档中确定它最多支持多少个 I/O 点。\n\n文档只笼统地提到 PLC 的规模可以从“具有数十个输入和输出（I/O）的小型模块化设备”到“具有数千个 I/O 的大型机架式模块化设备”不等 [Programmable_logic_controller.md p.1]，但未涉及任何具体型号（包括 FX5U）的 I/O 点数上限。",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
-        "Distributed_control_system.md",
         "Modbus.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2109.7
+      "latency_ms": 4437.4,
+      "label_note": ""
     },
     {
       "id": "cd-none-en-03",
@@ -1019,16 +1068,17 @@
       "language": "en",
       "question": "What is the default TCP port number for OPC UA?",
       "should_answer": false,
-      "answer": "The answer cannot be found in the provided documents. The context describes OPC UA as transport-agnostic and mentions that it can use TCP, UDP, or Ethernet directly [OPC_Unified_Architecture.md p.1], but it does not specify a default TCP port number.",
+      "answer": "The answer cannot be found in the provided documents. The context describes OPC UA's transport protocols (TCP, UDP, Ethernet, HTTPS, WebSockets, AMQP, MQTT) [OPC_Unified_Architecture.md p.1] and its communication stack architecture [OPC_Unified_Architecture.md p.1], but it does not specify a default TCP port number.",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
         "OPC_Unified_Architecture.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1074.9
+      "latency_ms": 1496.6,
+      "label_note": ""
     },
     {
       "id": "cd-none-en-04",
@@ -1037,16 +1087,17 @@
       "language": "en",
       "question": "How many QR codes are scanned worldwide every day?",
       "should_answer": false,
-      "answer": "The provided documents do not contain a figure for how many QR codes are scanned worldwide every day, so the answer cannot be found in the provided documents.",
+      "answer": "The answer cannot be found in the provided documents.",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
         "QR_code.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1269.1
+      "latency_ms": 3364.8,
+      "label_note": ""
     },
     {
       "id": "cd-none-zh-05",
@@ -1055,16 +1106,17 @@
       "language": "zh",
       "question": "SICK 公司生产哪些型号的读码器？",
       "should_answer": false,
-      "answer": "提供的文档中没有关于 SICK 公司或其读码器型号的信息，无法从所给内容中找到该问题的答案。",
+      "answer": "在提供的文档中无法找到该问题的答案。所给内容仅泛泛介绍了条码阅读器的一般原理与用途，并未提及 SICK 公司或其生产的任何型号。[Barcode.md p.1]",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
         "Barcode.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2561.1
+      "latency_ms": 2940.2,
+      "label_note": ""
     },
     {
       "id": "cd-none-en-06",
@@ -1073,17 +1125,18 @@
       "language": "en",
       "question": "Who was the first CEO of the Modbus Organization?",
       "should_answer": false,
-      "answer": "The answer cannot be found in the provided documents. The context mentions that in 2004 the rights were transferred to the Modbus Organization, described as a trade association of users and suppliers of Modbus-compliant devices [Modbus.md p.1], but it does not identify any CEO of that organization.",
+      "answer": "The answer cannot be found in the provided documents. The context states only that in 2004 the rights were transferred to the Modbus Organization, described as \"a trade association of users and suppliers of Modbus-compliant devices that advocates for the continued use of the technology\" [Modbus.md p.1], but it provides no information about its CEO.",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
         "Modbus.md",
         "Programmable_logic_controller.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1177.7
+      "latency_ms": 1898.0,
+      "label_note": ""
     },
     {
       "id": "cd-none-en-07",
@@ -1092,17 +1145,18 @@
       "language": "en",
       "question": "What is the maximum cable length of an EtherNet/IP segment?",
       "should_answer": false,
-      "answer": "The answer cannot be found in the provided documents.",
+      "answer": "The answer cannot be found in the provided documents. The context describes EtherNet/IP as an industrial network protocol that adapts CIP to standard Ethernet and notes its management by ODVA, Inc. [EtherNet_IP.md p.1], but it does not specify any maximum cable length for an EtherNet/IP segment.",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
         "EtherNet_IP.md",
         "Profinet.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 1069.0
+      "latency_ms": 2359.8,
+      "label_note": ""
     },
     {
       "id": "cd-none-mixed-08",
@@ -1111,17 +1165,404 @@
       "language": "mixed",
       "question": "Code 128 扫描器的 typical 读取距离是多少？",
       "should_answer": false,
-      "answer": "提供的文档中没有包含 Code 128 扫描器典型读取距离的具体数值，因此无法找到该问题的答案。文档仅提到条码越长，激光扫描器与条码图像之间所需的距离就越大，超过一定长度/距离后会造成读取困难或无法读取 [Code_128.md p.1]，但未给出典型的读取距离数值。",
+      "answer": "提供的文档中没有包含 Code 128 扫描器的典型读取距离这一信息，因此无法从所给内容中找到答案。文档仅提到条码越长，激光扫描器需要距离条码图像越远，超过一定长度/距离后读取会变得困难甚至无法读取 [Code_128.md p.1]，但未给出具体的典型读取距离数值。",
       "keyword_hits": {},
       "refused": true,
+      "passed": true,
       "source_hit": null,
       "returned_sources": [
         "Code_128.md"
       ],
-      "passed": true,
       "error": null,
-      "latency_ms": 2229.6
+      "latency_ms": 4055.7,
+      "label_note": ""
+    },
+    {
+      "id": "wu-para-zh-01",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "zh",
+      "question": "如果 PLC 本身的扫描周期太慢，跟不上编码器的高速脉冲计数，现场一般怎么解决？",
+      "should_answer": true,
+      "answer": "当 PLC 的扫描周期过长、无法可靠地计数脉冲或判断编码器旋转方向时，现场一般采用**专用 I/O 模块（特殊用途 I/O 模块）**来解决：\n\n- 可使用专用 I/O 模块：当 PLC 的扫描时间太长、无法保证可预测的性能时，就会使用这类模块 [Programmable_logic_controller.md p.1]。\n- 具体来说，可使用精密定时模块，也可使用配合轴编码器的计数模块：当扫描周期太长、无法可靠地计数脉冲或检测编码器的旋转方向时，就会使用这类模块 [Programmable_logic_controller.md p.1]。\n- 其原理是：脉冲的累加由专用模块完成，不受程序执行速度的影响；因此，即使 PLC 相对较慢，仍能读取计数值，并用这些值控制机器 [Programmable_logic_controller.md p.1]。",
+      "keyword_hits": {
+        "counter|计数": true,
+        "module|模块": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Programmable_logic_controller.md"
+      ],
+      "error": null,
+      "latency_ms": 5233.6,
+      "label_note": ""
+    },
+    {
+      "id": "wu-para-en-02",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "en",
+      "question": "When a Modbus slave receives a corrupted message that fails its CRC or parity check, what does it send back to the master?",
+      "should_answer": true,
+      "answer": "The provided documents do not contain the answer to what a Modbus slave sends back to the master when it receives a corrupted message that fails its CRC or parity check.",
+      "keyword_hits": {
+        "not respond|no response|nothing|not send|no reply|ignore|discard|timeout|time out": false
+      },
+      "refused": true,
+      "passed": false,
+      "source_hit": true,
+      "returned_sources": [
+        "Modbus.md"
+      ],
+      "error": null,
+      "latency_ms": 3087.0,
+      "label_note": ""
+    },
+    {
+      "id": "wu-para-zh-03",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "zh",
+      "question": "明明二维码的破损面积远小于 30% 的纠错上限，为什么读码器有时候还是完全扫不出来？",
+      "should_answer": true,
+      "answer": "因为二维码的纠错并不能保护所有区域：Reed–Solomon 纠错只保护“数据与纠错区域”，而二维码还依赖固定的结构区（功能图案），尤其是三个角落的大方形定位图案；扫描器必须先靠这些定位图案完成定向和透视判断，才能开始解码 [QR_code.md p.1]。\n\n如果破损正好毁掉了其中一个角落定位图案，标准扫描器就会无法定向二维码，即使总损坏面积远低于纠错阈值也可能完全扫不出来 [QR_code.md p.1]。此外，实际能否读出还取决于损坏发生的位置；现实中的撕裂、污渍等往往集中破坏一簇方块，而不是均匀分散在网格上 [QR_code.md p.1]。所以“破损面积小于 30%”并不保证一定能扫，关键还要看是否破坏了定位图案等功能结构。",
+      "keyword_hits": {
+        "finder pattern|定位|寻像|corner|角落|角上": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "QR_code.md"
+      ],
+      "error": null,
+      "latency_ms": 7078.0,
+      "label_note": ""
+    },
+    {
+      "id": "wu-para-mixed-04",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "mixed",
+      "question": "Profinet Class B 设备在现场更换备件时，靠什么机制能自动分配地址而不需要手动重新配置？",
+      "should_answer": true,
+      "answer": "根据提供的文档，若网络拓扑已知，可以**按节点在拓扑中的位置启用自动寻址**，从而简化维护时的设备更换，不再需要进行更多设置。[Profinet.md p.1]\n\n在地址解析方面，Profinet IO-Device 通过**站名**在网络中被识别；识别后，IO-Controller 会把预配置的 IP 地址分配给该设备。[Profinet.md p.1]",
+      "keyword_hits": {
+        "topology|拓扑|LLDP": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Profinet.md"
+      ],
+      "error": null,
+      "latency_ms": 6745.2,
+      "label_note": ""
+    },
+    {
+      "id": "wu-para-en-05",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "en",
+      "question": "Which interfaces allow industrial vision cameras to plug straight into a computer without needing a frame grabber card?",
+      "should_answer": true,
+      "answer": "Industrial vision cameras can connect directly to a computer without a frame grabber via **FireWire, USB, or Gigabit Ethernet** interfaces [Machine_vision.md p.1].",
+      "keyword_hits": {
+        "FireWire": true,
+        "USB": true,
+        "Gigabit Ethernet|GigE": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Machine_vision.md"
+      ],
+      "error": null,
+      "latency_ms": 1349.5,
+      "label_note": ""
+    },
+    {
+      "id": "wu-cross-zh-01",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "zh",
+      "question": "安全 PLC 衡量安全等级的标准叫什么？通过 Profinet 的 Profisafe 通信最高可以支持到该标准的第几级？",
+      "should_answer": true,
+      "answer": "安全 PLC 衡量安全等级的标准是**安全完整性等级（SIL，Safety Integrity Level）**。相关说明为：“The standard of safety level is the safety integrity level (SIL)”[Programmable_logic_controller.md p.1]。\n\n通过 Profinet 的 Profisafe 通信，最高可以支持到 **SIL 3**，即依据 IEC 61508 的 Safety Integrity Level 3；文件同时说明该等级也对应 ISO 13849 的 Performance Level “e”（PL）以及 EN 954–1 的 Category 4 [Profinet.md p.1]。",
+      "keyword_hits": {
+        "SIL|Safety Integrity Level|安全完整性等级": true,
+        "SIL 3|SIL3|SIL-3|level 3|3 级|3级|三级": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Profinet.md",
+        "Programmable_logic_controller.md"
+      ],
+      "error": null,
+      "latency_ms": 5152.3,
+      "label_note": ""
+    },
+    {
+      "id": "wu-cross-en-02",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "en",
+      "question": "Which error-correction algorithm is shared by QR codes and Data Matrix ECC 200, and what maximum percentage of damage can Data Matrix ECC 200 still recover from?",
+      "should_answer": true,
+      "answer": "QR codes and Data Matrix ECC 200 both use **Reed–Solomon** error correction [QR_code.md p.1] [Data_Matrix.md p.1]. Data Matrix ECC 200 can recover from **30% damage**, assuming the matrix can still be accurately located [Data_Matrix.md p.1].",
+      "keyword_hits": {
+        "Reed-Solomon|Reed–Solomon|里德": true,
+        "30%|30 percent": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Data_Matrix.md",
+        "QR_code.md"
+      ],
+      "error": null,
+      "latency_ms": 2801.5,
+      "label_note": ""
+    },
+    {
+      "id": "wu-cross-mixed-03",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "mixed",
+      "question": "Modbus 协议本身是否提供防未授权指令的安全机制？相比之下，OPC UA 的身份认证（authentication）专门使用什么证书？",
+      "should_answer": true,
+      "answer": "**Modbus 的安全性：**\n\nModbus 协议本身不提供任何针对未授权指令或数据截获的安全防护[Modbus.md p.1]。此外，Modbus 采用客户端/服务器模式，现场设备无法通过事件机制主动获取数据，客户端节点必须例行轮询每个现场设备来查找数据变化[Modbus.md p.1]；它也仅限于在一条数据链路上寻址 247 个设备，且以太网 TCP/IP 是例外[Modbus.md p.1]。\n\n**OPC UA 的认证与证书：**\n\nOPC UA 具有可扩展的安全配置文件，涵盖身份认证（authentication）、授权、加密和校验和[OPC_Unified_Architecture.md p.1]；其可扩展的安全密钥管理包括 **X.509**、令牌（token）和密码[OPC_Unified_Architecture.md p.1]。\n\n需要说明的是，提供的文档中 X.509 是列在“安全密钥管理”项下的，文档并未明确表述身份认证（authentication）专门使用某一种证书[OPC_Unified_Architecture.md p.1]。",
+      "keyword_hits": {
+        "no security|not provide|没有提供|不提供|没有安全|无安全|没有任何安全": true,
+        "X.509": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Modbus.md",
+        "OPC_Unified_Architecture.md"
+      ],
+      "error": null,
+      "latency_ms": 5665.2,
+      "label_note": ""
+    },
+    {
+      "id": "wu-cross-zh-04",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "zh",
+      "question": "2010 年 6 月曝光、让行业开始重视 PLC 安全的蠕虫病毒叫什么？它具体攻击的是哪款 SCADA 系统？",
+      "should_answer": true,
+      "answer": "该蠕虫病毒名为 **Stuxnet**，于 2010 年 6 月被发现；在它被发现之前，PLC 的安全性很少受到关注 [Programmable_logic_controller.md p.1]。它攻击的是 **Siemens 的 WinCC/PCS 7 系统** 这类 SCADA 系统 [SCADA.md p.1]。",
+      "keyword_hits": {
+        "Stuxnet|震网": true,
+        "WinCC|PCS 7|Siemens|西门子": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Programmable_logic_controller.md",
+        "SCADA.md"
+      ],
+      "error": null,
+      "latency_ms": 4927.0,
+      "label_note": ""
+    },
+    {
+      "id": "wu-num-zh-01",
+      "author": "wu",
+      "category": "numeric",
+      "language": "zh",
+      "question": "一条 Modbus 串口总线上最多可以连接多少个从站（slave）设备？",
+      "should_answer": true,
+      "answer": "一条 Modbus 串口总线上最多可以连接 **247 个从站（slave）**设备与一个主站通信，这些从站的唯一地址范围为 1 到 247（01hex 到 F7hex）[Modbus.md p.1]。",
+      "keyword_hits": {
+        "247": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Modbus.md"
+      ],
+      "error": null,
+      "latency_ms": 3032.2,
+      "label_note": ""
+    },
+    {
+      "id": "wu-num-en-02",
+      "author": "wu",
+      "category": "numeric",
+      "language": "en",
+      "question": "What is the maximum switching time of Profinet's Media Redundancy Protocol (MRP) in a ring topology?",
+      "should_answer": true,
+      "answer": "The Media Redundancy Protocol (MRP) in Profinet supports a ring topology with a switching time of **less than 50 ms** [Profinet.md p.1].",
+      "keyword_hits": {
+        "50 ms|50ms|50 millisecond|50 毫秒": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Profinet.md"
+      ],
+      "error": null,
+      "latency_ms": 2305.4,
+      "label_note": ""
+    },
+    {
+      "id": "wu-num-mixed-03",
+      "author": "wu",
+      "category": "numeric",
+      "language": "mixed",
+      "question": "Code 128 条码左右两侧的 quiet zone 最小宽度要求是多少？",
+      "should_answer": true,
+      "answer": "Code 128 条码左右两侧的 quiet zone 最小宽度均为 **10x**，其中 x 是最小模块宽度；并且左右两侧的 quiet zone 都是强制要求的 [Code_128.md p.1]。",
+      "keyword_hits": {
+        "10x|10 x|10 times|10倍|10 倍|十倍": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Code_128.md",
+        "Universal_Product_Code.md"
+      ],
+      "error": null,
+      "latency_ms": 3436.7,
+      "label_note": ""
+    },
+    {
+      "id": "wu-direct-zh-01",
+      "author": "wu",
+      "category": "direct",
+      "language": "zh",
+      "question": "在 IEC 61131-3 标准的第三版中，哪一种 PLC 编程语言被废弃（deprecated）了？",
+      "should_answer": true,
+      "answer": "在 IEC 61131-3 标准的第三版中，被废弃（deprecated）的 PLC 编程语言是 **指令表（Instruction List）**。[Programmable_logic_controller.md p.1]",
+      "keyword_hits": {
+        "Instruction List|指令表|指令列表": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Ladder_logic.md",
+        "Programmable_logic_controller.md"
+      ],
+      "error": null,
+      "latency_ms": 3004.1,
+      "label_note": ""
+    },
+    {
+      "id": "wu-direct-en-02",
+      "author": "wu",
+      "category": "direct",
+      "language": "en",
+      "question": "What is the most commonly used method for 3D imaging in machine vision?",
+      "should_answer": true,
+      "answer": "The most commonly used method for 3D imaging is scanning-based triangulation, which uses motion of the product or image during the imaging process and projects a laser onto the object’s surfaces [Machine_vision.md p.1].",
+      "keyword_hits": {
+        "triangulation|三角测量": true
+      },
+      "refused": false,
+      "passed": true,
+      "source_hit": true,
+      "returned_sources": [
+        "Machine_vision.md"
+      ],
+      "error": null,
+      "latency_ms": 2062.0,
+      "label_note": ""
+    },
+    {
+      "id": "wu-none-zh-01",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "zh",
+      "question": "西门子 S7-1500 PLC 的 Profinet 接口最多支持连接多少个 IO-Device？",
+      "should_answer": false,
+      "answer": "提供的文档中没有关于西门子 S7-1500 PLC 的 Profinet 接口最多可连接多少个 IO-Device 的信息，因此无法从所给资料中找到答案。",
+      "keyword_hits": {},
+      "refused": true,
+      "passed": true,
+      "source_hit": null,
+      "returned_sources": [
+        "Profinet.md"
+      ],
+      "error": null,
+      "latency_ms": 4267.9,
+      "label_note": ""
+    },
+    {
+      "id": "wu-none-en-02",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "en",
+      "question": "What termination resistor value is required at both ends of an RS-485 bus for Modbus RTU?",
+      "should_answer": false,
+      "answer": "The answer cannot be found in the provided documents. The context discusses RS-485 as a physical layer option for Modbus over Serial Line [Modbus.md p.1], but it does not specify any termination resistor value for an RS-485 bus.",
+      "keyword_hits": {},
+      "refused": true,
+      "passed": true,
+      "source_hit": null,
+      "returned_sources": [
+        "Modbus.md"
+      ],
+      "error": null,
+      "latency_ms": 2279.5,
+      "label_note": ""
+    },
+    {
+      "id": "wu-none-mixed-03",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "mixed",
+      "question": "基恩士（Keyence）SR-X 系列读码器的 IP 防护等级是多少？",
+      "should_answer": false,
+      "answer": "提供的文档中没有关于基恩士（Keyence）SR-X 系列读码器 IP 防护等级的信息，因此无法从这些材料中找到答案。",
+      "keyword_hits": {},
+      "refused": true,
+      "passed": true,
+      "source_hit": null,
+      "returned_sources": [
+        "OPC_Unified_Architecture.md",
+        "Programmable_logic_controller.md",
+        "QR_code.md",
+        "SCADA.md"
+      ],
+      "error": null,
+      "latency_ms": 3190.1,
+      "label_note": ""
+    },
+    {
+      "id": "wu-none-zh-04",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "zh",
+      "question": "在机器视觉打光选型中，检测反光金属表面划痕应该优先选用哪种光源？",
+      "should_answer": false,
+      "answer": "提供的文档中没有找到关于这一问题的答案。文档仅介绍了机器视觉的定义、应用领域（如自动检测、过程控制、机器人引导）以及成像方式（可见光2D成像、多光谱、高光谱、红外、线扫描、3D表面成像和X射线成像等）[Machine_vision.md p.1]，并未涉及打光选型或针对反光金属表面划痕检测应选用何种光源的内容。",
+      "keyword_hits": {},
+      "refused": true,
+      "passed": true,
+      "source_hit": null,
+      "returned_sources": [
+        "Machine_vision.md"
+      ],
+      "error": null,
+      "latency_ms": 3178.4,
+      "label_note": ""
     }
   ],
-  "rescored": "2026-12-14T06:13:24+00:00"
+  "rescored": "2026-12-14T07:08:46+00:00"
 }
