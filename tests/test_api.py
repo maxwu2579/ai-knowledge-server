@@ -176,7 +176,7 @@ class TestSearch:
             assert "实习期" in body[0]["text"]
             assert body[0]["distance"] == 0.45
             # query 已去除空白，原样传给向量检索；DeepSeek 未被调用
-            mock_search.assert_called_once_with("实习期是多久？", top_k=2)
+            mock_search.assert_called_once_with("实习期是多久？", top_k=2, kb="default")
             mock_ask.assert_not_called()
 
     def test_default_top_k_is_5(self, client):
@@ -184,7 +184,7 @@ class TestSearch:
         with patch("api.vector_search") as mock_search:
             mock_search.return_value = []
             client.post("/search", json={"query": "实习"})
-            mock_search.assert_called_once_with("实习", top_k=5)
+            mock_search.assert_called_once_with("实习", top_k=5, kb="default")
 
     def test_blank_query_returns_422(self, client):
         resp = client.post("/search", json={"query": "   \t\n  "})
@@ -269,7 +269,7 @@ class TestAskRewrite:
             assert second.kwargs.get("system_prompt", SYSTEM_PROMPT) == SYSTEM_PROMPT
             assert "实习什么时候开始" in second.args[0]
             # 检索用的是改写后的英文查询
-            mock_search.assert_called_once_with("When does the internship start?", top_k=5)
+            mock_search.assert_called_once_with("When does the internship start?", top_k=5, kb="default")
             # 答案与来源原样返回
             assert result["answer"] == "实习从 2026 年 9 月 14 日开始。"
             assert result["sources"] == [FAKE_HIT]
@@ -286,7 +286,7 @@ class TestAskRewrite:
             result = ask("When does the internship start?")
 
             assert mock_llm.call_count == 1  # 只回答，不改写
-            mock_search.assert_called_once_with("When does the internship start?", top_k=5)
+            mock_search.assert_called_once_with("When does the internship start?", top_k=5, kb="default")
             assert "When does the internship start?" in mock_llm.call_args_list[0].args[0]
 
     def test_rewrite_failure_falls_back_to_original_question(self):
@@ -303,7 +303,7 @@ class TestAskRewrite:
             result = ask("实习什么时候开始？")
 
             # 改写失败：回退用原问题检索，回答照常
-            mock_search.assert_called_once_with("实习什么时候开始？", top_k=5)
+            mock_search.assert_called_once_with("实习什么时候开始？", top_k=5, kb="default")
             assert result["answer"] == "中文答案"
 
     def test_rewrite_empty_string_falls_back_to_original_question(self):
@@ -317,7 +317,7 @@ class TestAskRewrite:
 
             result = ask("实习什么时候开始？")
 
-            mock_search.assert_called_once_with("实习什么时候开始？", top_k=5)
+            mock_search.assert_called_once_with("实习什么时候开始？", top_k=5, kb="default")
             assert result["answer"] == "中文答案"
 
     def test_rewrite_whitespace_falls_back_to_original_question(self):
@@ -330,7 +330,7 @@ class TestAskRewrite:
             from ask import ask
 
             ask("实习什么时候开始？")
-            mock_search.assert_called_once_with("实习什么时候开始？", top_k=5)
+            mock_search.assert_called_once_with("实习什么时候开始？", top_k=5, kb="default")
 
     def test_chinese_answer_language_rule_in_system_prompt(self):
         """回答提示词要求语言跟随提问语言——中文提问应得到中文回答。"""
@@ -383,7 +383,7 @@ class TestAskRewrite:
 
             mock_rewrite.assert_not_called()
             assert mock_llm.call_count == 1  # 只回答，不调用改写
-            mock_search.assert_called_once_with("How long is the internship?", top_k=5)
+            mock_search.assert_called_once_with("How long is the internship?", top_k=5, kb="default")
             # 回答阶段用的是原始英文问题
             assert "How long is the internship?" in mock_llm.call_args_list[0].args[0]
             assert result["answer"] == "The internship lasts 16 weeks."
@@ -404,7 +404,7 @@ class TestAskRewrite:
             ask("实习期是多久？")
 
             mock_rewrite.assert_called_once_with("实习期是多久？")
-            mock_search.assert_called_once_with("How long is the internship?", top_k=5)
+            mock_search.assert_called_once_with("How long is the internship?", top_k=5, kb="default")
             # 回答阶段不传提示词（默认即答案提示词），且用原始中文问题，而不是英文改写
             gen = mock_llm.call_args_list[0]
             assert gen.kwargs.get("system_prompt", SYSTEM_PROMPT) == SYSTEM_PROMPT
@@ -556,7 +556,7 @@ class TestUpload:
             # 两次上传各触发一次删除 + 一次入库
             assert mock_del.call_count == 2
             assert mock_add.call_count == 2
-            mock_del.assert_called_with("again.txt")
+            mock_del.assert_called_with("again.txt", kb="default")
 
     def test_unsupported_extension_returns_415(self, client):
         """不支持的文件类型返回 415（可靠性加固后）。"""

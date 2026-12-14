@@ -158,11 +158,32 @@ schema, examples, and error behavior.
 Current public endpoints:
 
 - `GET /health`
+- `GET /knowledge-bases`
 - `POST /query`
 - `POST /search`
 - `POST /documents/upload`
 
 There is currently no public document-delete endpoint.
+
+## Knowledge bases
+
+Each knowledge base is its own Chroma directory. The user picks one in the chat UI
+(or passes `"kb"` to `/query`, `/search` and `/documents/upload`); without it, requests
+use `default`.
+
+| id | Contents | Writable |
+|---|---|---|
+| `default` | Documents uploaded through the API (`data/chroma_data_v2`) | yes |
+| `wiki-automation` | The 15-article public evaluation corpus (`data/chroma_data_public`, built by `python -m evaluation.scripts.eval_public --rebuild`) | no |
+
+Clients choose by id only. The list and the paths live in `store.KNOWLEDGE_BASES` on the
+server, so a request cannot point the server at another directory; an unknown id is
+rejected with 422, and uploads to a read-only base with 403, so the evaluation corpus
+cannot change under its published results.
+
+Not implemented yet: tying the allowed knowledge bases to the signed-in user. The
+server would then decide which ids each user may query and reject the rest, rather
+than trusting the id the client sends.
 
 ## Langfuse
 

@@ -69,6 +69,21 @@ curl http://127.0.0.1:8000/health
 This is a health/status endpoint, not a public readiness state machine. During
 startup warm-up the application does not accept requests yet.
 
+## `GET /knowledge-bases`
+
+Lists the knowledge bases a client may choose from. Disk paths are not returned.
+
+```json
+[
+  {"id": "default", "name": "我的文档", "description": "通过上传导入的文档（正式库）", "chunks": 21, "read_only": false},
+  {"id": "wiki-automation", "name": "公开维基：工业自动化", "description": "15 篇英文维基百科文章…", "chunks": 900, "read_only": true}
+]
+```
+
+`POST /query`, `POST /search` and `POST /documents/upload` (form field) accept an
+optional `kb` with one of these ids; the default is `"default"`. An unknown id returns
+`422`; an upload to a read-only knowledge base returns `403`.
+
 ## `POST /query`
 
 Runs the complete grounded RAG answer flow:

@@ -15,7 +15,7 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
@@ -29,8 +29,13 @@ from ask import (
 from chunker import load_document_paragraphs
 from reranker import warm_up_reranker
 from store import (
+    DEFAULT_KB,
+    KNOWLEDGE_BASES,
+    ReadOnlyKnowledgeBase,
     add_chunks,
     delete_source,
+    ensure_writable,
+    list_knowledge_bases,
     search as vector_search,
     stats,
     warm_up_vector_components,
@@ -139,12 +144,25 @@ def secure_filename(filename: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _check_kb(v: str) -> str:
+    """知识库 id 必须在服务端白名单里；客户端只能选 id，不能传路径。"""
+    if v not in KNOWLEDGE_BASES:
+        raise ValueError(f"未知的知识库：{v}。可用：{', '.join(KNOWLEDGE_BASES)}")
+    return v
+
+
 class QueryRequest(BaseModel):
     question: str = Field(
         ...,
         description="用户问题",
         json_schema_extra={"example": "实习期是多久？"},
     )
+    kb: str = Field(DEFAULT_KB, description="知识库 id，见 GET /knowledge-bases")
+
+    @field_validator("kb")
+    @classmethod
+    def kb_must_exist(cls, v: str) -> str:
+        return _check_kb(v)
 
     @field_validator("question")
     @classmethod
@@ -167,6 +185,12 @@ class SearchRequest(BaseModel):
         le=20,
         description="返回结果数量，范围 1-20",
     )
+    kb: str = Field(DEFAULT_KB, description="知识库 id，见 GET /knowledge-bases")
+
+    @field_validator("kb")
+    @classmethod
+    def kb_must_exist(cls, v: str) -> str:
+        return _check_kb(v)
 
     @field_validator("query")
     @classmethod
@@ -187,6 +211,14 @@ class SourceInfo(BaseModel):
 class QueryResponse(BaseModel):
     answer: str = Field(..., description="LLM 生成的答案，每句带 [文件名 p.页码] 出处")
     sources: list[SourceInfo] = Field(default_factory=list, description="检索到的来源段落")
+
+
+class KnowledgeBaseInfo(BaseModel):
+    id: str
+    name: str
+    description: str
+    chunks: int
+    read_only: bool
 
 
 class UploadResponse(BaseModel):
@@ -297,6 +329,12 @@ def health():
     )
 
 
+@app.get("/knowledge-bases", response_model=list[KnowledgeBaseInfo])
+def knowledge_bases():
+    """列出可选的知识库（id、名称、块数、是否只读），供前端下拉框使用。不返回磁盘路径。"""
+    return list_knowledge_bases()
+
+
 @app.post("/query", response_model=QueryResponse)
 def query(req: QueryRequest):
     """
@@ -310,7 +348,7 @@ def query(req: QueryRequest):
     - 502: LLM 认证失败 / 服务异常 / 连接错误
     - 503: LLM 频率限制
     """
-    result = ask(req.question)
+    result = ask(req.question, kb=req.kb)
 
     sources = [
         SourceInfo(
@@ -337,7 +375,7 @@ def search(req: SearchRequest):
     错误码：
     - 422: query 为空或全为空白字符 / top_k 不在 1-20 范围
     """
-    hits = vector_search(req.query, top_k=req.top_k)
+    hits = vector_search(req.query, top_k=req.top_k, kb=req.kb)
     return [
         SourceInfo(
             source=h["source"],
@@ -350,7 +388,10 @@ def search(req: SearchRequest):
 
 
 @app.post("/documents/upload", response_model=UploadResponse)
-async def upload_document(file: UploadFile = File(...)):
+async def upload_document(
+    file: UploadFile = File(...),
+    kb: str = Form(DEFAULT_KB, description="导入到哪个知识库"),
+):
     """
     上传 PDF / TXT / MD 文件，切块后存入向量库。
 
@@ -362,8 +403,18 @@ async def upload_document(file: UploadFile = File(...)):
     错误码：
     - 400: 路径穿越 / 扫描版 PDF / 空文件 / 文件读取失败
     - 413: 文件超过 MAX_UPLOAD_BYTES
+    - 403: 知识库是只读的
     - 415: 不支持的文件类型
+    - 422: 未知的知识库
     """
+    # --- 校验知识库（白名单 + 只读）--------------------------------------------
+    if kb not in KNOWLEDGE_BASES:
+        raise HTTPException(status_code=422, detail=f"未知的知识库：{kb}")
+    try:
+        ensure_writable(kb)
+    except ReadOnlyKnowledgeBase:
+        raise HTTPException(status_code=403, detail=f"知识库「{kb}」是只读的，不能上传。")
+
     # --- 安全文件名 -----------------------------------------------------------
     raw_filename = file.filename or "unknown"
     filename = secure_filename(raw_filename)
@@ -417,8 +468,8 @@ async def upload_document(file: UploadFile = File(...)):
             )
 
         # --- 入库（先删旧数据，防止残留）--------------------------------------
-        delete_source(filename)
-        n = add_chunks(chunks)
+        delete_source(filename, kb=kb)
+        n = add_chunks(chunks, kb=kb)
     finally:
         # 清理临时目录
         shutil.rmtree(tmp_dir, ignore_errors=True)
