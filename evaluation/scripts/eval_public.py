@@ -82,14 +82,27 @@ def validate(questions: list[dict], chunk_texts: dict[str, list[str]]) -> list[s
             if evidence:
                 errors.append(f"{qid}: no_answer questions must have empty evidence")
         for e in evidence:
-            src, quote = e.get("source"), e.get("quote", "")
+            src = e.get("source")
             if src not in chunk_texts:
                 errors.append(f"{qid}: unknown source '{src}'")
-            elif len(quote.split()) < 3:
-                errors.append(f"{qid}: quote '{quote}' is too short to be unambiguous (use 3+ words)")
-            elif not any(norm(quote) in norm(t) for t in chunk_texts[src]):
-                errors.append(f"{qid}: quote not found inside a single chunk of {src}: '{quote}'")
+                continue
+            for quote in quotes_of(e):
+                if len(quote.split()) < 3:
+                    errors.append(f"{qid}: quote '{quote}' is too short to be unambiguous (use 3+ words)")
+                elif not any(norm(quote) in norm(t) for t in chunk_texts[src]):
+                    errors.append(f"{qid}: quote not found inside a single chunk of {src}: '{quote}'")
     return errors
+
+
+def quotes_of(evidence_item: dict) -> list[str]:
+    """The main quote plus any alt_quotes: places in the same file that state the same fact."""
+    return [evidence_item.get("quote", "")] + list(evidence_item.get("alt_quotes", []))
+
+
+def keyword_passes(answer: str, keywords: list[str]) -> dict[str, bool]:
+    """Each keyword may list alternatives separated by '|' (for example Chinese and English forms)."""
+    folded = answer.casefold()
+    return {kw: any(alt.strip().casefold() in folded for alt in kw.split("|")) for kw in keywords}
 
 
 def evidence_ranks(results: list[dict], evidence: list[dict]) -> list[int | None]:
@@ -98,7 +111,7 @@ def evidence_ranks(results: list[dict], evidence: list[dict]) -> list[int | None
     for e in evidence:
         rank = None
         for i, chunk in enumerate(results, start=1):
-            if chunk["source"] == e["source"] and norm(e["quote"]) in norm(chunk["text"]):
+            if chunk["source"] == e["source"] and any(norm(qt) in norm(chunk["text"]) for qt in quotes_of(e)):
                 rank = i
                 break
         ranks.append(rank)
@@ -200,6 +213,7 @@ def evaluate(store, questions: list[dict]) -> dict:
             "question": q["question"],
             "query": query,
             "should_answer": q["should_answer"],
+            "label_note": q.get("label_note", ""),
             "candidates": len(hits),
             "best_distance": round(hits[0]["distance"], 4) if hits else None,
             "ranks": {"vector": evidence_ranks(hits, evidence), "rerank": evidence_ranks(reranked, evidence)},
@@ -310,6 +324,11 @@ def render_report(result: dict) -> str:
         out += [f"  {i}. `{c['source']}` (distance {c['distance']}): {c['text']}…" for i, c in enumerate(r["top3_rerank"], 1)]
         out.append("")
 
+    notes = [r for r in rows if r.get("label_note")]
+    out += ["## Label changes after the first run", ""]
+    out += [f"- {r['id']}: {r['label_note']}" for r in notes] or ["None."]
+    out.append("")
+
     changed = [(r, reciprocal_rank(r["ranks"]["vector"]), reciprocal_rank(r["ranks"]["rerank"])) for r in answerable]
     better = [r["id"] for r, v, k in changed if k > v]
     worse = [r["id"] for r, v, k in changed if k < v]
@@ -319,12 +338,125 @@ def render_report(result: dict) -> str:
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- end-to-end (calls the LLM)
+
+# The acceptance script's refusal phrases, plus the wording the system prompt itself asks for
+# ("state that the answer cannot be found in the provided documents") and its Chinese forms.
+# Added after the first run, when 8 of 9 correct refusals were scored as answers.
+EXTRA_REFUSAL_MARKERS = (
+    "cannot be found in the provided documents",
+    "do not contain information",
+    "does not contain information",
+    "does not contain a figure",
+    "无法找到",
+    "找不到",
+    "没有关于",
+    "没有包含",
+)
+
+
+def is_refusal_e2e(answer: str) -> bool:
+    from evaluation.scripts.eval_acceptance import is_refusal
+
+    folded = answer.casefold()
+    return is_refusal(answer) or any(m.casefold() in folded for m in EXTRA_REFUSAL_MARKERS)
+
+
+def score_e2e(q: dict, answer: str, error: str | None) -> dict:
+    refused = is_refusal_e2e(answer)
+    kw = keyword_passes(answer, q["expected_keywords"]) if q["should_answer"] else {}
+    if q["should_answer"]:
+        passed = error is None and all(kw.values())
+    else:
+        passed = error is None and refused
+    return {"keyword_hits": kw, "refused": refused, "passed": passed}
+
+
+def run_e2e(store, questions: list[dict]) -> dict:
+    """Run the production ask() (LLM rewrite for Chinese, retrieval, grounded answer) on the public store."""
+    import ask
+
+    rows = []
+    for q in questions:
+        started = time.perf_counter()
+        error, answer, sources = None, "", []
+        try:
+            result = ask.ask(q["question"])
+            answer, sources = result["answer"], result["sources"]
+        except Exception as exc:  # record and continue; the report counts errors separately
+            error = f"{type(exc).__name__}: {exc}"
+        latency_ms = (time.perf_counter() - started) * 1000
+        expected_sources = {e["source"] for e in q.get("evidence") or []}
+        returned_sources = {s["source"] for s in sources}
+        rows.append({
+            "id": q["id"], "author": q.get("author", ""), "category": q["category"], "language": q["language"],
+            "question": q["question"], "should_answer": q["should_answer"], "answer": answer,
+            **score_e2e(q, answer, error),
+            "source_hit": bool(expected_sources & returned_sources) if q["should_answer"] else None,
+            "returned_sources": sorted(returned_sources), "error": error,
+            "latency_ms": round(latency_ms, 1),
+        })
+        print(f"{q['id']}: {'PASS' if rows[-1]['passed'] else 'FAIL'} ({latency_ms:.0f} ms)", flush=True)
+    return {
+        "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "model": ask.MODEL, "base_url": ask.BASE_URL, "commit": git_commit(), "rows": rows,
+    }
+
+
+def render_e2e_report(result: dict) -> str:
+    rows = result["rows"]
+    ans = [r for r in rows if r["should_answer"]]
+    una = [r for r in rows if not r["should_answer"]]
+
+    def rate(group: list[dict]) -> str:
+        return f"{sum(r['passed'] for r in group)}/{len(group)}" if group else "-"
+
+    lat = [r["latency_ms"] for r in rows if r["error"] is None]
+    out = ["# Public End-to-End Evaluation", "",
+           f"Generated `{result['generated']}` on commit `{result['commit']}` with model `{result['model']}`.", "",
+           "Each question goes through the production `ask()`: Chinese questions are rewritten to English by the "
+           "LLM (not the hand-written rewrite used in the retrieval run), then retrieval, then a grounded answer.", "",
+           "**Scoring.** Answerable: passes if the answer contains every expected keyword (a keyword may list "
+           "alternatives with `|`). No-answer: passes if the answer is a refusal, detected by the refusal phrases of "
+           "`eval_acceptance.py` plus `EXTRA_REFUSAL_MARKERS` (added after the first run; see the script). Keyword checks are a proxy and can miss correct answers "
+           "phrased differently, so every failure is listed below for manual review.", "",
+           "## Results", "", "| Group | Passed |", "|---|---:|",
+           f"| answerable | {rate(ans)} |", f"| no answer (correct refusal) | {rate(una)} |", f"| all | {rate(rows)} |"]
+    out += [f"| category: {c} | {rate([r for r in rows if r['category'] == c])} |" for c in CATEGORIES]
+    out += [f"| language: {l} | {rate([r for r in rows if r['language'] == l])} |" for l in LANGUAGES]
+    false_refusals = [r for r in ans if r["refused"]]
+    leaked = [r for r in una if not r["refused"]]
+    out += ["",
+            f"- Answerable questions where the model said all or part of the answer was missing: {len(false_refusals)}",
+            f"- No-answer questions where the model gave an answer instead of refusing: {len(leaked)}",
+            f"- Answerable questions whose returned sources included an expected file: "
+            f"{sum(1 for r in ans if r['source_hit'])}/{len(ans)}",
+            f"- Errors: {sum(1 for r in rows if r['error'])}",
+            f"- End-to-end latency per question: P50 {percentile(lat, .5)} ms, P95 {percentile(lat, .95)} ms (n={len(lat)})",
+            "", "## Failures", ""]
+    fails = [r for r in rows if not r["passed"]]
+    if not fails:
+        out.append("None.")
+    for r in fails:
+        out += [f"### {r['id']} ({r['category']}, {r['language']})", "",
+                f"- Question: {r['question']}",
+                f"- Keyword hits: {r['keyword_hits']}; refused: {r['refused']}; error: {r['error']}",
+                f"- Returned sources: {', '.join(r['returned_sources']) or '-'}",
+                "- Answer:", "", "> " + r["answer"].replace("\n", "\n> "), ""]
+    out += ["## No-answer questions: what the model said", ""]
+    for r in una:
+        out.append(f"- {r['id']} ({'refused' if r['refused'] else 'ANSWERED'}): {r['answer'][:200]}")
+    return "\n".join(out) + "\n"
+
+
 # ---------------------------------------------------------------- CLI
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="validate questions.json and exit")
     parser.add_argument("--rebuild", action="store_true", help="rebuild the public Chroma store first")
+    parser.add_argument("--rescore", action="store_true", help="re-score the saved end-to-end answers without calling the LLM")
+    parser.add_argument("--e2e", action="store_true", help="end-to-end run through ask(); calls the LLM and costs money")
     args = parser.parse_args(argv)
 
     questions = json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
@@ -342,6 +474,22 @@ def main(argv: list[str] | None = None) -> int:
     store = public_store()
     if args.rebuild or not DB_DIR.exists():
         print(f"Building public store: {rebuild(store, chunks)} chunks")
+    if args.e2e or args.rescore:
+        if args.rescore:  # re-score saved answers with the current scoring rules; no LLM calls
+            e2e = json.loads((RESULTS_DIR / "public_e2e_results.json").read_text(encoding="utf-8"))
+            by_id = {q["id"]: q for q in questions}
+            for row in e2e["rows"]:
+                row.update(score_e2e(by_id[row["id"]], row["answer"], row["error"]))
+            e2e["rescored"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        else:
+            e2e = run_e2e(store, questions)
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        (RESULTS_DIR / "public_e2e_results.json").write_text(
+            json.dumps(e2e, ensure_ascii=False, indent=2), encoding="utf-8")
+        report = render_e2e_report(e2e)
+        (RESULTS_DIR / "public_e2e_report.md").write_text(report, encoding="utf-8")
+        print(report)
+        return 0
     result = evaluate(store, questions)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (RESULTS_DIR / "public_retrieval_results.json").write_text(

@@ -6,9 +6,14 @@
     "language": "en",
     "question": "How many symbols does Code 128 include?",
     "should_answer": true,
-    "expected_keywords": ["108"],
+    "expected_keywords": [
+      "108"
+    ],
     "evidence": [
-      {"source": "Code_128.md", "quote": "Code 128 includes 108 symbols"}
+      {
+        "source": "Code_128.md",
+        "quote": "Code 128 includes 108 symbols"
+      }
     ]
   },
   {
@@ -19,9 +24,14 @@
     "question": "Code 128 的校验符是按多少取模计算的？",
     "rewritten_en": "What modulus is used to calculate the Code 128 check symbol?",
     "should_answer": true,
-    "expected_keywords": ["103"],
+    "expected_keywords": [
+      "103"
+    ],
     "evidence": [
-      {"source": "Code_128.md", "quote": "weighted sum (modulo 103)"}
+      {
+        "source": "Code_128.md",
+        "quote": "weighted sum (modulo 103)"
+      }
     ]
   },
   {
@@ -31,9 +41,14 @@
     "language": "en",
     "question": "What was the original purpose of the two-dimensional code created by Denso Wave?",
     "should_answer": true,
-    "expected_keywords": ["automobile parts"],
+    "expected_keywords": [
+      "automobile parts"
+    ],
     "evidence": [
-      {"source": "QR_code.md", "quote": "for labelling automobile parts"}
+      {
+        "source": "QR_code.md",
+        "quote": "for labelling automobile parts"
+      }
     ]
   },
   {
@@ -44,9 +59,14 @@
     "question": "QR code 的 error correction 一共有几个等级？",
     "rewritten_en": "How many error correction levels does a QR code have?",
     "should_answer": true,
-    "expected_keywords": ["four"],
+    "expected_keywords": [
+      "four"
+    ],
     "evidence": [
-      {"source": "QR_code.md", "quote": "defines four selectable levels of error correction"}
+      {
+        "source": "QR_code.md",
+        "quote": "defines four selectable levels of error correction"
+      }
     ]
   },
   {
@@ -56,10 +76,19 @@
     "language": "en",
     "question": "Which company built the first PLC, and what communication protocol did the same company later publish?",
     "should_answer": true,
-    "expected_keywords": ["Modicon", "Modbus"],
+    "expected_keywords": [
+      "Modicon",
+      "Modbus"
+    ],
     "evidence": [
-      {"source": "Programmable_logic_controller.md", "quote": "the first PLC, the Modicon 084, for General Motors in 1968"},
-      {"source": "Modbus.md", "quote": "originally published in 1979 by Modicon"}
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "the first PLC, the Modicon 084, for General Motors in 1968"
+      },
+      {
+        "source": "Modbus.md",
+        "quote": "originally published in 1979 by Modicon"
+      }
     ]
   },
   {
@@ -68,6 +97,847 @@
     "category": "no_answer",
     "language": "en",
     "question": "What is the maximum operating temperature of a Siemens S7-1200 PLC?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-direct-en-01",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "Who is credited with inventing the first PLC?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Morley"
+    ],
+    "evidence": [
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "Dick Morley is credited with having invented the first PLC"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-zh-02",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "zh",
+    "question": "梯形图（ladder logic）这个名字是怎么来的？",
+    "rewritten_en": "Why is ladder logic called ladder logic?",
+    "should_answer": true,
+    "expected_keywords": [
+      "rail|轨|竖"
+    ],
+    "evidence": [
+      {
+        "source": "Ladder_logic.md",
+        "quote": "resemble ladders, with two vertical rails and a series of horizontal rungs"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-en-03",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "Which IEC standard defines the other PLC programming languages besides ladder logic?",
+    "should_answer": true,
+    "expected_keywords": [
+      "61131-3"
+    ],
+    "evidence": [
+      {
+        "source": "Ladder_logic.md",
+        "quote": "other forms are standardized in IEC 61131-3"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-en-04",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "Who invented the barcode?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Woodland",
+      "Silver"
+    ],
+    "evidence": [
+      {
+        "source": "Barcode.md",
+        "quote": "invented by Norman Joseph Woodland and Bernard Silver"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-en-05",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "Which organization assigns the digits used in UPC and EAN barcodes?",
+    "should_answer": true,
+    "expected_keywords": [
+      "GS1"
+    ],
+    "evidence": [
+      {
+        "source": "Universal_Product_Code.md",
+        "quote": "The international GS1 organisation assigns the digits"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-en-06",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "What are the four encoding modes of a QR code?",
+    "should_answer": true,
+    "expected_keywords": [
+      "numeric",
+      "alphanumeric",
+      "kanji"
+    ],
+    "evidence": [
+      {
+        "source": "QR_code.md",
+        "quote": "numeric, alphanumeric, byte or binary, and kanji"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-zh-07",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "zh",
+    "question": "Data Matrix 的定位图形（finder pattern）是什么形状？",
+    "rewritten_en": "What shape is the Data Matrix finder pattern?",
+    "should_answer": true,
+    "expected_keywords": [
+      "L"
+    ],
+    "evidence": [
+      {
+        "source": "Data_Matrix.md",
+        "quote": "adjacent borders in an \"L\" shape"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-en-08",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "Which organization maintains and supports the Profinet standard?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Profibus & Profinet International|Profibus and Profinet International"
+    ],
+    "evidence": [
+      {
+        "source": "Profinet.md",
+        "quote": "maintained and supported by Profibus & Profinet International"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-en-09",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "Which organization manages the EtherNet/IP and CIP technologies?",
+    "should_answer": true,
+    "expected_keywords": [
+      "ODVA"
+    ],
+    "evidence": [
+      {
+        "source": "EtherNet_IP.md",
+        "quote": "technologies are managed by ODVA, Inc."
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-mixed-10",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "mixed",
+    "question": "OPC UA 支持哪两种 communication pattern？",
+    "rewritten_en": "Which communication patterns does OPC UA support?",
+    "should_answer": true,
+    "expected_keywords": [
+      "client-server|客户端",
+      "publish-subscribe|发布"
+    ],
+    "evidence": [
+      {
+        "source": "OPC_Unified_Architecture.md",
+        "quote": "Support for both client-server and publish-subscribe communication patterns"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-en-11",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "en",
+    "question": "In Modbus terminology, what is a single-bit physical output called?",
+    "should_answer": true,
+    "expected_keywords": [
+      "coil"
+    ],
+    "evidence": [
+      {
+        "source": "Modbus.md",
+        "quote": "a single-bit physical output is called a coil"
+      }
+    ]
+  },
+  {
+    "id": "cd-direct-zh-12",
+    "author": "claude-draft",
+    "category": "direct",
+    "language": "zh",
+    "question": "OCR 属于哪些研究领域？",
+    "rewritten_en": "Which fields of research is OCR part of?",
+    "should_answer": true,
+    "expected_keywords": [
+      "模式识别|pattern recognition"
+    ],
+    "evidence": [
+      {
+        "source": "Optical_character_recognition.md",
+        "quote": "OCR is a field of research in pattern recognition, artificial intelligence and computer vision"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-en-01",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "Which carmaker was the very first programmable controller built for?",
+    "should_answer": true,
+    "expected_keywords": [
+      "General Motors"
+    ],
+    "evidence": [
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "for General Motors in 1968"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-zh-02",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "zh",
+    "question": "PLC 当初是为了取代什么而发明的？",
+    "rewritten_en": "What were PLCs originally designed to replace?",
+    "should_answer": true,
+    "expected_keywords": [
+      "继电器|relay"
+    ],
+    "evidence": [
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "designed to replace relay logic systems"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-en-03",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "Why did engineers write control programs as ladder diagrams instead of learning a language like FORTRAN?",
+    "should_answer": true,
+    "expected_keywords": [
+      "training"
+    ],
+    "evidence": [
+      {
+        "source": "Ladder_logic.md",
+        "quote": "develop software without additional training to learn a language such as FORTRAN"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-en-04",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "What gave the inventors the idea for the thin and thick bar pattern?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Morse"
+    ],
+    "evidence": [
+      {
+        "source": "Barcode.md",
+        "quote": "The invention was based on Morse code that was extended to thin and thick bars"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-zh-05",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "zh",
+    "question": "为什么 DCS 里一个处理器坏了，不会让整个工厂都停下来？",
+    "rewritten_en": "Why does a single processor failure in a DCS not stop the whole plant?",
+    "should_answer": true,
+    "expected_keywords": [
+      "一部分|一个部分|部分|one section"
+    ],
+    "evidence": [
+      {
+        "source": "Distributed_control_system.md",
+        "quote": "If a processor fails, it will only affect one section of the plant process"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-en-06",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "Which board game influenced the look of the first QR code design?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Go"
+    ],
+    "evidence": [
+      {
+        "source": "QR_code.md",
+        "quote": "influenced by the black and white stones played on a Go board"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-en-07",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "From a licensing point of view, why is Modbus attractive for factories?",
+    "should_answer": true,
+    "expected_keywords": [
+      "royalty-free|royalty free"
+    ],
+    "evidence": [
+      {
+        "source": "Modbus.md",
+        "quote": "it is openly published and royalty-free"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-mixed-08",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "mixed",
+    "question": "Profinet 里负责控制的设备叫什么？被控制的 field device 又叫什么？",
+    "rewritten_en": "In Profinet, what are the controlling devices and the field devices called?",
+    "should_answer": true,
+    "expected_keywords": [
+      "IO-Controller",
+      "IO-Device"
+    ],
+    "evidence": [
+      {
+        "source": "Profinet.md",
+        "quote": "controllers (called \"IO-Controllers\")"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-en-09",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "Which older Windows-only technology was OPC UA meant to move away from?",
+    "should_answer": true,
+    "expected_keywords": [
+      "DCOM"
+    ],
+    "evidence": [
+      {
+        "source": "OPC_Unified_Architecture.md",
+        "quote": "Microsoft Windows-only process exchange COM/DCOM"
+      }
+    ]
+  },
+  {
+    "id": "cd-para-en-10",
+    "author": "claude-draft",
+    "category": "paraphrase",
+    "language": "en",
+    "question": "Apart from automatic inspection, what can factories use machine vision for?",
+    "should_answer": true,
+    "expected_keywords": [
+      "robot"
+    ],
+    "evidence": [
+      {
+        "source": "Machine_vision.md",
+        "quote": "automatic inspection, process control, and robot guidance"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-zh-01",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "zh",
+    "question": "UPC-A 条码由多少位数字组成？",
+    "rewritten_en": "How many digits does a UPC-A barcode have?",
+    "should_answer": true,
+    "expected_keywords": [
+      "12"
+    ],
+    "evidence": [
+      {
+        "source": "Universal_Product_Code.md",
+        "quote": "consists of 12 digits",
+        "alt_quotes": [
+          "encode the UPC-A 12-digit number"
+        ]
+      }
+    ],
+    "label_note": "Added alt quote: the 12-digit fact is also stated in the Encoding section, which retrieval returned first."
+  },
+  {
+    "id": "cd-num-en-02",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "en",
+    "question": "In what year was the barcode patented in the US?",
+    "should_answer": true,
+    "expected_keywords": [
+      "1952"
+    ],
+    "evidence": [
+      {
+        "source": "Barcode.md",
+        "quote": "patented in the US in 1952"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-en-03",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "en",
+    "question": "What is the largest symbol size in Data Matrix ECC 200?",
+    "should_answer": true,
+    "expected_keywords": [
+      "144"
+    ],
+    "evidence": [
+      {
+        "source": "Data_Matrix.md",
+        "quote": "from 10×10 to 144×144 in the new version ECC 200"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-zh-04",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "zh",
+    "question": "一个 Data Matrix 最多能存多少个字母数字字符？",
+    "rewritten_en": "How many alphanumeric characters can a Data Matrix store at most?",
+    "should_answer": true,
+    "expected_keywords": [
+      "2,335|2335"
+    ],
+    "evidence": [
+      {
+        "source": "Data_Matrix.md",
+        "quote": "can store up to 2,335 alphanumeric characters"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-en-05",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "en",
+    "question": "What share of the industrial Ethernet market was EtherNet/IP estimated to have?",
+    "should_answer": true,
+    "expected_keywords": [
+      "30"
+    ],
+    "evidence": [
+      {
+        "source": "EtherNet_IP.md",
+        "quote": "about 30% share of the industrial Ethernet market"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-en-06",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "en",
+    "question": "When was the first version of OPC Unified Architecture released?",
+    "should_answer": true,
+    "expected_keywords": [
+      "2006"
+    ],
+    "evidence": [
+      {
+        "source": "OPC_Unified_Architecture.md",
+        "quote": "the first version of the Unified Architecture was released in 2006"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-en-07",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "en",
+    "question": "At what time of day was the first UPC-marked item scanned at a retail checkout?",
+    "should_answer": true,
+    "expected_keywords": [
+      "8:01"
+    ],
+    "evidence": [
+      {
+        "source": "Universal_Product_Code.md",
+        "quote": "at 8:01 a.m."
+      }
+    ]
+  },
+  {
+    "id": "cd-num-en-08",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "en",
+    "question": "How many corporate members does ODVA have?",
+    "should_answer": true,
+    "expected_keywords": [
+      "300"
+    ],
+    "evidence": [
+      {
+        "source": "EtherNet_IP.md",
+        "quote": "founded in 1995 with over 300 corporate members"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-zh-09",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "zh",
+    "question": "Modbus 的权利是哪一年转交给 Modbus Organization 的？",
+    "rewritten_en": "In what year were the Modbus rights transferred to the Modbus Organization?",
+    "should_answer": true,
+    "expected_keywords": [
+      "2004"
+    ],
+    "evidence": [
+      {
+        "source": "Modbus.md",
+        "quote": "In 2004, they transferred the rights to the Modbus Organization"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-en-10",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "en",
+    "question": "What contrast ratio is enough for a Data Matrix code to be read?",
+    "should_answer": true,
+    "expected_keywords": [
+      "20%|20 %|20 percent"
+    ],
+    "evidence": [
+      {
+        "source": "Data_Matrix.md",
+        "quote": "can be read with only a 20% contrast ratio"
+      }
+    ]
+  },
+  {
+    "id": "cd-num-mixed-11",
+    "author": "claude-draft",
+    "category": "numeric",
+    "language": "mixed",
+    "question": "和 Data Matrix 有关的 US patent 5,612,524 是哪一年到期的？",
+    "rewritten_en": "When did US patent 5,612,524 related to Data Matrix expire?",
+    "should_answer": true,
+    "expected_keywords": [
+      "2007"
+    ],
+    "evidence": [
+      {
+        "source": "Data_Matrix.md",
+        "quote": "expiration of US patent 5,612,524 in November 2007"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-en-01",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "en",
+    "question": "Which barcode made barcodes commercially successful in supermarkets, and whose proposal was chosen for its design?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Universal Product Code|UPC",
+      "Laurer"
+    ],
+    "evidence": [
+      {
+        "source": "Barcode.md",
+        "quote": "after the Universal Product Code barcode was adopted to automate supermarket checkout"
+      },
+      {
+        "source": "Universal_Product_Code.md",
+        "quote": "chose to implement the IBM proposal designed by George J. Laurer"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-en-02",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "en",
+    "question": "Which industrial Ethernet standards are managed by ODVA and by Profibus & Profinet International, respectively?",
+    "should_answer": true,
+    "expected_keywords": [
+      "EtherNet/IP",
+      "Profinet"
+    ],
+    "evidence": [
+      {
+        "source": "EtherNet_IP.md",
+        "quote": "technologies are managed by ODVA, Inc."
+      },
+      {
+        "source": "Profinet.md",
+        "quote": "maintained and supported by Profibus & Profinet International"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-zh-03",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "zh",
+    "question": "QR 码和 Data Matrix 都属于哪一类码？",
+    "rewritten_en": "What kind of code are QR codes and Data Matrix?",
+    "should_answer": true,
+    "expected_keywords": [
+      "二维|two-dimensional|2D"
+    ],
+    "evidence": [
+      {
+        "source": "QR_code.md",
+        "quote": "two-dimensional matrix barcode invented in 1994"
+      },
+      {
+        "source": "Data_Matrix.md",
+        "quote": "A Data Matrix is a two-dimensional code"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-en-04",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "en",
+    "question": "Which protocol is often used between a SCADA supervisory computer and remote terminal units, and which PLC maker created it?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Modbus",
+      "Modicon"
+    ],
+    "evidence": [
+      {
+        "source": "Modbus.md",
+        "quote": "connect a plant/system supervisory computer with a remote terminal unit"
+      },
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "Modicon created Modbus, a data communications protocol"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-mixed-05",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "mixed",
+    "question": "GS1-128 是哪种条码的子集？UPC 的号码又是由哪个组织分配的？",
+    "rewritten_en": "GS1-128 is a subset of which barcode, and which organization assigns UPC numbers?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Code 128",
+      "GS1"
+    ],
+    "evidence": [
+      {
+        "source": "Code_128.md",
+        "quote": "GS1-128 (formerly known as UCC/EAN-128) is a subset of Code 128"
+      },
+      {
+        "source": "Universal_Product_Code.md",
+        "quote": "The international GS1 organisation assigns the digits"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-en-06",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "en",
+    "question": "At which level of a SCADA system do PLCs sit, and what kind of real-time system is a PLC?",
+    "should_answer": true,
+    "expected_keywords": [
+      "Level 1|level 1",
+      "hard real-time"
+    ],
+    "evidence": [
+      {
+        "source": "SCADA.md",
+        "quote": "Level 1 contains the programmable logic controllers (PLCs) or remote terminal units (RTUs)."
+      },
+      {
+        "source": "Programmable_logic_controller.md",
+        "quote": "A PLC is an example of a hard real-time system"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-zh-07",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "zh",
+    "question": "OCR 和机器视觉分别和计算机视觉是什么关系？",
+    "rewritten_en": "How are OCR and machine vision each related to computer vision?",
+    "should_answer": true,
+    "expected_keywords": [
+      "计算机视觉|computer vision"
+    ],
+    "evidence": [
+      {
+        "source": "Optical_character_recognition.md",
+        "quote": "pattern recognition, artificial intelligence and computer vision"
+      },
+      {
+        "source": "Machine_vision.md",
+        "quote": "can be considered distinct from computer vision"
+      }
+    ]
+  },
+  {
+    "id": "cd-cross-en-08",
+    "author": "claude-draft",
+    "category": "cross_doc",
+    "language": "en",
+    "question": "Which code was invented for labelling automobile parts, and what product carried the first UPC ever scanned at a checkout?",
+    "should_answer": true,
+    "expected_keywords": [
+      "QR",
+      "Juicy Fruit"
+    ],
+    "evidence": [
+      {
+        "source": "QR_code.md",
+        "quote": "for labelling automobile parts"
+      },
+      {
+        "source": "Universal_Product_Code.md",
+        "quote": "Wrigley's Juicy Fruit chewing gum"
+      }
+    ]
+  },
+  {
+    "id": "cd-none-en-01",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "en",
+    "question": "What did a Modicon 084 cost when it was first sold?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-none-zh-02",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "zh",
+    "question": "三菱 FX5U PLC 最多支持多少个 I/O 点？",
+    "rewritten_en": "What is the maximum I/O count of a Mitsubishi FX5U PLC?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-none-en-03",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "en",
+    "question": "What is the default TCP port number for OPC UA?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-none-en-04",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "en",
+    "question": "How many QR codes are scanned worldwide every day?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-none-zh-05",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "zh",
+    "question": "SICK 公司生产哪些型号的读码器？",
+    "rewritten_en": "Which barcode reader models does SICK make?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-none-en-06",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "en",
+    "question": "Who was the first CEO of the Modbus Organization?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-none-en-07",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "en",
+    "question": "What is the maximum cable length of an EtherNet/IP segment?",
+    "should_answer": false,
+    "expected_keywords": [],
+    "evidence": []
+  },
+  {
+    "id": "cd-none-mixed-08",
+    "author": "claude-draft",
+    "category": "no_answer",
+    "language": "mixed",
+    "question": "Code 128 扫描器的 typical 读取距离是多少？",
+    "rewritten_en": "What is the typical reading distance of a Code 128 scanner?",
     "should_answer": false,
     "expected_keywords": [],
     "evidence": []

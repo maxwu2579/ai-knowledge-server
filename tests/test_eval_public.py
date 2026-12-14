@@ -75,3 +75,23 @@ def test_percentile_nearest_rank():
     assert percentile(values, 0.95) == 19  # ceil(0.95 * 20) = 19th value
     assert percentile(values, 0.5) == 10
     assert percentile([], 0.5) is None
+
+
+def test_alt_quotes_and_keyword_alternatives():
+    from evaluation.scripts.eval_public import keyword_passes
+
+    ev = [{"source": "a.md", "quote": "not in this chunk", "alt_quotes": ["includes 108 symbols"]}]
+    assert evidence_ranks([{"source": "a.md", "text": "Code 128 includes 108 symbols."}], ev) == [1]
+    assert keyword_passes("它是两条竖线", ["rail|竖"]) == {"rail|竖": True}
+    assert keyword_passes("General Motors", ["general motors", "1968"]) == {"general motors": True, "1968": False}
+
+
+def test_refusal_detection_covers_the_system_prompt_wording():
+    from evaluation.scripts.eval_public import is_refusal_e2e, score_e2e
+
+    assert is_refusal_e2e("The answer cannot be found in the provided documents.")
+    assert is_refusal_e2e("提供的文档中没有关于 SICK 公司的信息，无法找到答案。")
+    assert not is_refusal_e2e("Code 128 includes 108 symbols [Code_128.md p.1].")
+    no_answer = {"should_answer": False, "expected_keywords": []}
+    assert score_e2e(no_answer, "The answer cannot be found in the provided documents.", None)["passed"]
+    assert not score_e2e(no_answer, "It costs 500 dollars.", None)["passed"]
