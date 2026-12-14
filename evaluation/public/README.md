@@ -45,24 +45,29 @@ Answer quality and refusals depend on the LLM, so they are a separate end-to-end
 ## Who wrote the questions
 
 - `example` (6): written to test the pipeline.
-- `claude-draft` (49): drafted with an AI assistant (Claude) from the corpus. Every evidence quote is
-  checked against the corpus by `--check`, but the set has not yet been reviewed question by question.
-- Questions written independently by the project author will be tagged `wu` and reported separately,
-  as a blind set that was not used while building or tuning anything.
+- `claude-draft` (49): drafted with an AI assistant (Claude) from the corpus while the evaluation was
+  being built. Every evidence quote is checked against the corpus by `--check`.
+- `wu` (18): the blind set. Written without querying the system, mostly from the middle and later
+  sections of the articles, and committed in `7c1babb` before its first run. Before that commit,
+  five keyword lists were corrected (a bare `IL` or `3` matched almost any answer) and one English
+  rewrite that hinted at the answer was reworded.
 
-Changes made after seeing results are recorded, not hidden: `label_note` on a question (one alternative
-quote added), and `EXTRA_REFUSAL_MARKERS` in the script (refusal detection extended).
+Changes made after seeing results are recorded, not hidden: `label_note` on a question, and
+`EXTRA_REFUSAL_MARKERS` in the script. Both reports list them.
 
-## Latest results (55 questions: 46 answerable, 9 without an answer)
+## Latest results (73 questions: 60 answerable, 13 without an answer)
 
-| Run | Result |
-|---|---|
-| Retrieval, vector order only | Hit@1 52.2%, Hit@5 80.4%, MRR@10 0.652 |
-| Retrieval, with Cross-Encoder rerank (production) | Hit@1 87.0%, Hit@5 91.3%, MRR@10 0.886 |
-| End-to-end, answerable (`deepseek-v4-flash`) | 41/46 contain all expected keywords |
-| End-to-end, no answer in the corpus | 9/9 refused, 0 made-up answers |
-| End-to-end latency on a laptop CPU | P50 1.8 s, P95 3.5 s |
+| Run | All questions | Blind set (`wu`) |
+|---|---|---|
+| Retrieval, vector order only: Hit@1 / Hit@5 | 58.3% / 81.7% | 78.6% / 85.7% |
+| Retrieval, with Cross-Encoder rerank (production): Hit@1 / Hit@5 | 88.3% / 91.7% | 92.9% / 92.9% |
+| End-to-end, answerable (`deepseek-v4-flash`) | 53/60 | 13/14 |
+| End-to-end, no answer in the corpus | 13/13 refused | 4/4 refused |
+| End-to-end latency, P50 / P95 | 3.3 s / 8.9 s | |
 
-Every single-fact question passed end to end. All five failures are retrieval misses: four
-cross-document questions and one numeric question. In each of them the model said what it could
-not find rather than guessing. Full details are in `results/`.
+Latency depends mostly on the LLM API at the time of the run: the same pipeline measured
+P50 1.8 s / P95 3.5 s on an earlier run.
+
+All seven end-to-end failures trace back to retrieval: the evidence for all or part of the answer
+was not in the top five passages (four of them are cross-document questions). No question without
+an answer in the corpus got a made-up answer. Full details are in `results/`.

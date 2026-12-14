@@ -304,7 +304,7 @@ def render_report(result: dict) -> str:
     blind = [r for r in answerable if r["author"] == BLIND_AUTHOR]
     if blind:
         out += ["", f"### Blind set (author `{BLIND_AUTHOR}`)", "",
-                "Written by the project author without querying the system, and committed before the first run. "
+                "Written without querying the system and committed (7c1babb) before its first run. "
                 "The other questions were drafted while the evaluation was being built.", ""]
         bgroups = [("all", blind)]
         bgroups += [(f"category: {c}", [r for r in blind if r["category"] == c]) for c in CATEGORIES if c != "no_answer"]
@@ -370,6 +370,8 @@ EXTRA_REFUSAL_MARKERS = (
     "找不到",
     "没有关于",
     "没有包含",
+    # Added after the blind-set run (wu-none-zh-04 was a correct refusal scored as an answer).
+    "没有找到",
 )
 
 
@@ -465,7 +467,12 @@ def render_e2e_report(result: dict) -> str:
                 f"- Keyword hits: {r['keyword_hits']}; refused: {r['refused']}; error: {r['error']}",
                 f"- Returned sources: {', '.join(r['returned_sources']) or '-'}",
                 "- Answer:", "", "> " + r["answer"].replace("\n", "\n> "), ""]
-    out += ["## No-answer questions: what the model said", ""]
+    out += ["## Scoring changes made after seeing answers", "",
+            "- Refusal phrases: `EXTRA_REFUSAL_MARKERS` was extended twice, after the first run and after the "
+            "blind-set run (\"没有找到\"); each time a correct refusal had been scored as an answer.",
+            "- `--rescore` re-applies the current rules to the saved answers without calling the LLM again."]
+    out += [f"- {r['id']}: {r['label_note']}" for r in rows if r.get("label_note")]
+    out += ["", "## No-answer questions: what the model said", ""]
     for r in una:
         out.append(f"- {r['id']} ({'refused' if r['refused'] else 'ANSWERED'}): {r['answer'][:200]}")
     return "\n".join(out) + "\n"
@@ -502,6 +509,7 @@ def main(argv: list[str] | None = None) -> int:
             by_id = {q["id"]: q for q in questions}
             for row in e2e["rows"]:
                 row.update(score_e2e(by_id[row["id"]], row["answer"], row["error"]))
+                row["label_note"] = by_id[row["id"]].get("label_note", "")
             e2e["rescored"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
         else:
             e2e = run_e2e(store, questions)

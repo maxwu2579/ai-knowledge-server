@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-14T06:10:48+00:00",
+  "generated": "2026-12-14T07:08:43+00:00",
   "environment": {
-    "commit": "19341af",
+    "commit": "7c1babb",
     "python": "3.12.10",
     "machine": "Windows 11 / Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
     "embedding_model": "all-MiniLM-L6-v2",
@@ -11,8 +11,8 @@
     "recall_limit": 10,
     "corpus_files": 15,
     "chunks": 900,
-    "cold_vector_ms": 11122.3,
-    "cold_rerank_ms": 2165.3
+    "cold_vector_ms": 9020.7,
+    "cold_rerank_ms": 2273.2
   },
   "rows": [
     {
@@ -51,8 +51,8 @@
           "text": "Despite its name, Code 128 does not have 128 distinct symbols, so it cannot represent 128 code points directly. To represent all 128 ASCII values, it shifts amo"
         }
       ],
-      "vector_ms": 30.69,
-      "rerank_ms": 344.12
+      "vector_ms": 30.96,
+      "rerank_ms": 307.44
     },
     {
       "id": "ex-numeric-zh-01",
@@ -90,8 +90,8 @@
           "text": "# Code 128 Code 128 is a high-density linear barcode symbology defined in ISO/IEC 15417:2007. It is used for alphanumeric or numeric-only barcodes. It can encod"
         }
       ],
-      "vector_ms": 31.38,
-      "rerank_ms": 333.01
+      "vector_ms": 30.01,
+      "rerank_ms": 305.65
     },
     {
       "id": "ex-paraphrase-en-01",
@@ -129,8 +129,8 @@
           "text": "### Error correction QR codes incorporate Reed–Solomon error correction to ensure that the code remains readable even if it is partially damaged. When Denso Wav"
         }
       ],
-      "vector_ms": 31.7,
-      "rerank_ms": 296.25
+      "vector_ms": 29.05,
+      "rerank_ms": 266.09
     },
     {
       "id": "ex-mixed-01",
@@ -140,7 +140,7 @@
       "question": "QR code 的 error correction 一共有几个等级？",
       "query": "How many error correction levels does a QR code have?",
       "should_answer": true,
-      "label_note": "",
+      "label_note": "Keyword widened from \"four\" to \"four|4\" after the blind-set run, where the Chinese answer said \"4 个\"; the answer was correct.",
       "candidates": 10,
       "best_distance": 0.21,
       "ranks": {
@@ -168,8 +168,8 @@
           "text": "The number of data versus error correction bytes within each block depends on (i) the version (side length) of the QR symbol and (ii) the error correction level"
         }
       ],
-      "vector_ms": 30.01,
-      "rerank_ms": 282.66
+      "vector_ms": 29.47,
+      "rerank_ms": 265.7
     },
     {
       "id": "ex-crossdoc-en-01",
@@ -209,8 +209,8 @@
           "text": ", dedicated to developing, manufacturing, selling, and servicing this new product, which they named Modicon (standing for \"modular digital controller\"). One of "
         }
       ],
-      "vector_ms": 29.67,
-      "rerank_ms": 311.64
+      "vector_ms": 32.74,
+      "rerank_ms": 282.4
     },
     {
       "id": "ex-noanswer-en-01",
@@ -244,8 +244,8 @@
           "text": "PLCs can range from small modular devices with tens of inputs and outputs (I/O), in a housing integral with the processor, to large rack-mounted modular devices"
         }
       ],
-      "vector_ms": 38.57,
-      "rerank_ms": 287.25
+      "vector_ms": 34.5,
+      "rerank_ms": 263.24
     },
     {
       "id": "cd-direct-en-01",
@@ -283,8 +283,8 @@
           "text": ", dedicated to developing, manufacturing, selling, and servicing this new product, which they named Modicon (standing for \"modular digital controller\"). One of "
         }
       ],
-      "vector_ms": 30.19,
-      "rerank_ms": 280.36
+      "vector_ms": 30.17,
+      "rerank_ms": 260.65
     },
     {
       "id": "cd-direct-zh-02",
@@ -322,8 +322,8 @@
           "text": "# Ladder logic Ladder logic was originally a written method to document the design and construction of relay racks as used in manufacturing and process control."
         }
       ],
-      "vector_ms": 32.73,
-      "rerank_ms": 219.42
+      "vector_ms": 30.51,
+      "rerank_ms": 204.5
     },
     {
       "id": "cd-direct-en-03",
@@ -361,8 +361,8 @@
           "text": "Ladder diagrams were once the only way to record programmable controller programs, but today, other forms are standardized in IEC 61131-3. For example, instead "
         }
       ],
-      "vector_ms": 28.48,
-      "rerank_ms": 251.84
+      "vector_ms": 31.04,
+      "rerank_ms": 265.68
     },
     {
       "id": "cd-direct-en-04",
@@ -400,8 +400,8 @@
           "text": "Despite being often included as barcodes, these do not use bars as linear barcodes do. Both linear barcodes and matrix codes can be scanned by electronic device"
         }
       ],
-      "vector_ms": 29.22,
-      "rerank_ms": 262.11
+      "vector_ms": 29.08,
+      "rerank_ms": 274.61
     },
     {
       "id": "cd-direct-en-05",
@@ -439,8 +439,8 @@
           "text": "### EAN-13 The EAN-13 was developed as a superset of UPC-A, adding an extra digit to the beginning of every UPC-A number. This expanded the number of unique val"
         }
       ],
-      "vector_ms": 33.66,
-      "rerank_ms": 372.51
+      "vector_ms": 31.07,
+      "rerank_ms": 409.32
     },
     {
       "id": "cd-direct-en-06",
@@ -478,8 +478,8 @@
           "text": "Encoding modes can be mixed as needed within a QR symbol. (e.g., a URL with a long string of alphanumeric characters ) After every indicator that selects an enc"
         }
       ],
-      "vector_ms": 29.31,
-      "rerank_ms": 179.85
+      "vector_ms": 37.33,
+      "rerank_ms": 197.93
     },
     {
       "id": "cd-direct-zh-07",
@@ -517,8 +517,8 @@
           "text": "A Data Matrix is a two-dimensional code consisting of black and white \"cells\" or dots arranged in either a square or rectangular pattern, also known as a matrix"
         }
       ],
-      "vector_ms": 29.38,
-      "rerank_ms": 309.22
+      "vector_ms": 29.29,
+      "rerank_ms": 281.17
     },
     {
       "id": "cd-direct-en-08",
@@ -556,8 +556,8 @@
           "text": "## History At the general meeting of the Profibus user organisation in 2000, the first concrete discussions for a successor to Profibus based on Ethernet took p"
         }
       ],
-      "vector_ms": 28.99,
-      "rerank_ms": 293.85
+      "vector_ms": 26.71,
+      "rerank_ms": 283.88
     },
     {
       "id": "cd-direct-en-09",
@@ -595,8 +595,8 @@
           "text": "## History Development of EtherNet/IP began in the 1990s within a technical working group of ControlNet International, Ltd.(CI), another trade and standards dev"
         }
       ],
-      "vector_ms": 33.02,
-      "rerank_ms": 275.03
+      "vector_ms": 30.2,
+      "rerank_ms": 253.35
     },
     {
       "id": "cd-direct-mixed-10",
@@ -635,7 +635,7 @@
         }
       ],
       "vector_ms": 28.92,
-      "rerank_ms": 255.78
+      "rerank_ms": 235.5
     },
     {
       "id": "cd-direct-en-11",
@@ -673,8 +673,8 @@
           "text": "Modbus is a fieldbus, an industrial computer networking protocol. It was originally designed for use with programmable logic controllers (PLCs), but has become "
         }
       ],
-      "vector_ms": 28.67,
-      "rerank_ms": 301.73
+      "vector_ms": 33.9,
+      "rerank_ms": 304.2
     },
     {
       "id": "cd-direct-zh-12",
@@ -712,8 +712,8 @@
           "text": "# Optical character recognition Optical character recognition (OCR) or optical character reader is the electronic or mechanical conversion of images of typed, h"
         }
       ],
-      "vector_ms": 30.92,
-      "rerank_ms": 278.11
+      "vector_ms": 29.87,
+      "rerank_ms": 243.57
     },
     {
       "id": "cd-para-en-01",
@@ -751,8 +751,8 @@
           "text": "## Programming Programmable logic controllers are intended to be used by engineers without a programming background. For this reason, a graphical programming la"
         }
       ],
-      "vector_ms": 36.48,
-      "rerank_ms": 328.19
+      "vector_ms": 33.03,
+      "rerank_ms": 264.0
     },
     {
       "id": "cd-para-zh-02",
@@ -790,8 +790,8 @@
           "text": "Programs to control machine operation are typically stored in battery-backed or non-volatile memory. ## Invention and early development The PLC originated in th"
         }
       ],
-      "vector_ms": 38.44,
-      "rerank_ms": 313.93
+      "vector_ms": 25.14,
+      "rerank_ms": 218.06
     },
     {
       "id": "cd-para-en-03",
@@ -829,8 +829,8 @@
           "text": "## Programming Programmable logic controllers are intended to be used by engineers without a programming background. For this reason, a graphical programming la"
         }
       ],
-      "vector_ms": 49.37,
-      "rerank_ms": 347.3
+      "vector_ms": 28.0,
+      "rerank_ms": 238.5
     },
     {
       "id": "cd-para-en-04",
@@ -868,8 +868,8 @@
           "text": "This was extremely sensitive to ink spread, where improper levels of ink or pressure would cause both edges of a bar to spread outward or shrink in. In mid 1971"
         }
       ],
-      "vector_ms": 46.15,
-      "rerank_ms": 401.97
+      "vector_ms": 39.14,
+      "rerank_ms": 264.77
     },
     {
       "id": "cd-para-zh-05",
@@ -907,8 +907,8 @@
           "text": "Redundant processors can be configured to support automatic failover, in which a standby processor assumes control if the primary processor fails. Some systems "
         }
       ],
-      "vector_ms": 38.36,
-      "rerank_ms": 266.14
+      "vector_ms": 28.89,
+      "rerank_ms": 223.96
     },
     {
       "id": "cd-para-en-06",
@@ -946,8 +946,8 @@
           "text": "### Currency design QR codes have been incorporated into currency. In June 2011, the Royal Dutch Mint (Koninklijke Nederlandse Munt) issued the world's first of"
         }
       ],
-      "vector_ms": 43.91,
-      "rerank_ms": 279.99
+      "vector_ms": 39.24,
+      "rerank_ms": 294.65
     },
     {
       "id": "cd-para-en-07",
@@ -985,8 +985,8 @@
           "text": "It was developed for industrial applications, is relatively easy to deploy and maintain compared to other standards, and places few restrictions on the format o"
         }
       ],
-      "vector_ms": 39.0,
-      "rerank_ms": 306.73
+      "vector_ms": 34.06,
+      "rerank_ms": 235.99
     },
     {
       "id": "cd-para-mixed-08",
@@ -1024,8 +1024,8 @@
           "text": "### Device types A Profinet system consists of the following devices: The IO-Controller, which controls the automation task. The IO-Device, which is a field dev"
         }
       ],
-      "vector_ms": 38.14,
-      "rerank_ms": 327.5
+      "vector_ms": 28.68,
+      "rerank_ms": 297.52
     },
     {
       "id": "cd-para-en-09",
@@ -1063,8 +1063,8 @@
           "text": "# OPC Unified Architecture OPC Unified Architecture (OPC UA) is a cross-platform, open-source, IEC62541 standard for data exchange from sensors to cloud applica"
         }
       ],
-      "vector_ms": 35.89,
-      "rerank_ms": 277.22
+      "vector_ms": 26.7,
+      "rerank_ms": 271.19
     },
     {
       "id": "cd-para-en-10",
@@ -1102,8 +1102,8 @@
           "text": "In more recent times the terms computer vision and machine vision have converged to a greater degree. See glossary of machine vision. ## Imaging based automatic"
         }
       ],
-      "vector_ms": 36.54,
-      "rerank_ms": 251.35
+      "vector_ms": 30.93,
+      "rerank_ms": 212.38
     },
     {
       "id": "cd-num-zh-01",
@@ -1141,8 +1141,8 @@
           "text": "Since the guard patterns each include two bars, and each of the 12 digits of the UPC-A barcode consists of two bars and two spaces, all UPC-A barcodes consist o"
         }
       ],
-      "vector_ms": 41.76,
-      "rerank_ms": 383.27
+      "vector_ms": 31.64,
+      "rerank_ms": 331.28
     },
     {
       "id": "cd-num-en-02",
@@ -1180,8 +1180,8 @@
           "text": "Neither wanted to move first and results were not promising for the first couple of years, with Business Week proclaiming \"The Supermarket Scanner That Failed\" "
         }
       ],
-      "vector_ms": 33.43,
-      "rerank_ms": 298.78
+      "vector_ms": 28.93,
+      "rerank_ms": 270.88
     },
     {
       "id": "cd-num-en-03",
@@ -1219,8 +1219,8 @@
           "text": "### Data Matrix ECC 200 ECC 200, the newer version of Data Matrix, uses Reed–Solomon codes for error and erasure recovery. ECC 200 allows the routine reconstruc"
         }
       ],
-      "vector_ms": 39.03,
-      "rerank_ms": 349.71
+      "vector_ms": 29.29,
+      "rerank_ms": 307.81
     },
     {
       "id": "cd-num-zh-04",
@@ -1258,8 +1258,8 @@
           "text": "## Applications The most popular application for Data Matrix is marking small items, due to the code's ability to encode fifty characters in a symbol that is re"
         }
       ],
-      "vector_ms": 39.21,
-      "rerank_ms": 363.13
+      "vector_ms": 30.47,
+      "rerank_ms": 310.93
     },
     {
       "id": "cd-num-en-05",
@@ -1297,8 +1297,8 @@
           "text": "EtherNet/IP (IP = Industrial Protocol) is an industrial network protocol that adapts the Common Industrial Protocol (CIP) to standard Ethernet. EtherNet/IP is o"
         }
       ],
-      "vector_ms": 40.81,
-      "rerank_ms": 314.22
+      "vector_ms": 32.23,
+      "rerank_ms": 255.15
     },
     {
       "id": "cd-num-en-06",
@@ -1336,8 +1336,8 @@
           "text": "OPC Unified Architecture (OPC UA) is a cross-platform, open-source, IEC62541 standard for data exchange from sensors to cloud applications developed by the OPC "
         }
       ],
-      "vector_ms": 41.53,
-      "rerank_ms": 284.59
+      "vector_ms": 27.22,
+      "rerank_ms": 236.51
     },
     {
       "id": "cd-num-en-07",
@@ -1375,8 +1375,8 @@
           "text": "The Universal Product Code (UPC or UPC code) is a barcode symbology that is used worldwide for tracking trade items in stores. The chosen symbology has bars (or"
         }
       ],
-      "vector_ms": 35.81,
-      "rerank_ms": 274.12
+      "vector_ms": 30.33,
+      "rerank_ms": 251.05
     },
     {
       "id": "cd-num-en-08",
@@ -1414,8 +1414,8 @@
           "text": "Today, EtherNet/IP is one of four networks that adapt CIP to an industrial network along with DeviceNet, ControlNet and CompoNet. All of these networks are mana"
         }
       ],
-      "vector_ms": 33.01,
-      "rerank_ms": 454.17
+      "vector_ms": 27.67,
+      "rerank_ms": 256.8
     },
     {
       "id": "cd-num-zh-09",
@@ -1453,8 +1453,8 @@
           "text": "Modbus has since become a standard open protocol commonly used to connect many industrial electrical devices. One of the first Modicon 084 models built is now o"
         }
       ],
-      "vector_ms": 202.98,
-      "rerank_ms": 446.14
+      "vector_ms": 30.91,
+      "rerank_ms": 248.06
     },
     {
       "id": "cd-num-en-10",
@@ -1492,8 +1492,8 @@
           "text": "A Data Matrix is a two-dimensional code consisting of black and white \"cells\" or dots arranged in either a square or rectangular pattern, also known as a matrix"
         }
       ],
-      "vector_ms": 55.92,
-      "rerank_ms": 440.67
+      "vector_ms": 32.48,
+      "rerank_ms": 312.83
     },
     {
       "id": "cd-num-mixed-11",
@@ -1531,8 +1531,8 @@
           "text": "The ruling held that the '524 patent, which claimed to cover a system for capturing and reading 2D symbology codes, is both invalid and unenforceable due to ine"
         }
       ],
-      "vector_ms": 46.96,
-      "rerank_ms": 398.47
+      "vector_ms": 31.64,
+      "rerank_ms": 286.2
     },
     {
       "id": "cd-cross-en-01",
@@ -1572,8 +1572,8 @@
           "text": "Neither wanted to move first and results were not promising for the first couple of years, with Business Week proclaiming \"The Supermarket Scanner That Failed\" "
         }
       ],
-      "vector_ms": 47.72,
-      "rerank_ms": 343.4
+      "vector_ms": 34.93,
+      "rerank_ms": 276.26
     },
     {
       "id": "cd-cross-en-02",
@@ -1613,8 +1613,8 @@
           "text": "Today, EtherNet/IP is one of four networks that adapt CIP to an industrial network along with DeviceNet, ControlNet and CompoNet. All of these networks are mana"
         }
       ],
-      "vector_ms": 48.65,
-      "rerank_ms": 416.25
+      "vector_ms": 31.87,
+      "rerank_ms": 296.98
     },
     {
       "id": "cd-cross-zh-03",
@@ -1654,8 +1654,8 @@
           "text": "Rectangular Micro QR Code (also known as rMQR Code) is a two-dimensional (2D) matrix barcode invented and standardized in 2022 by Denso Wave as ISO/IEC 23941. r"
         }
       ],
-      "vector_ms": 45.85,
-      "rerank_ms": 288.61
+      "vector_ms": 33.21,
+      "rerank_ms": 195.02
     },
     {
       "id": "cd-cross-en-04",
@@ -1695,8 +1695,8 @@
           "text": "## PLC commercial integration Since about 1998, virtually all major PLC manufacturers have offered integrated HMI/SCADA systems, many of them using open and non"
         }
       ],
-      "vector_ms": 38.56,
-      "rerank_ms": 361.09
+      "vector_ms": 32.74,
+      "rerank_ms": 272.86
     },
     {
       "id": "cd-cross-mixed-05",
@@ -1736,8 +1736,8 @@
           "text": "Special \"guard patterns\" (3 or 5 units wide, not encoding a digit) are intermixed to help decoding. A UPC (technically, a UPC-A) consists of 12 digits that are "
         }
       ],
-      "vector_ms": 54.95,
-      "rerank_ms": 436.33
+      "vector_ms": 30.72,
+      "rerank_ms": 307.27
     },
     {
       "id": "cd-cross-en-06",
@@ -1777,8 +1777,8 @@
           "text": "PLCs require a programming device that is used to develop and later download the created program into the memory of the controller. Modern PLCs generally contai"
         }
       ],
-      "vector_ms": 47.75,
-      "rerank_ms": 370.21
+      "vector_ms": 33.36,
+      "rerank_ms": 264.5
     },
     {
       "id": "cd-cross-zh-07",
@@ -1818,8 +1818,8 @@
           "text": "Machine vision is practically the only term used for these functions in industrial automation applications; the term is less universal for these functions in ot"
         }
       ],
-      "vector_ms": 58.3,
-      "rerank_ms": 350.31
+      "vector_ms": 35.86,
+      "rerank_ms": 229.57
     },
     {
       "id": "cd-cross-en-08",
@@ -1859,8 +1859,8 @@
           "text": "Computer Identics Corporation installed one of its first two scanning systems in the spring of 1969 at a General Motors (Buick) factory in Flint, Michigan. The "
         }
       ],
-      "vector_ms": 55.57,
-      "rerank_ms": 394.12
+      "vector_ms": 32.79,
+      "rerank_ms": 288.86
     },
     {
       "id": "cd-none-en-01",
@@ -1894,8 +1894,8 @@
           "text": "In 1968, GM Hydramatic, the automatic transmission division of General Motors, issued a request for proposals for an electronic replacement for hard-wired relay"
         }
       ],
-      "vector_ms": 52.66,
-      "rerank_ms": 319.2
+      "vector_ms": 32.35,
+      "rerank_ms": 223.73
     },
     {
       "id": "cd-none-zh-02",
@@ -1929,8 +1929,8 @@
           "text": "To account for the reduced reliability, RTUs will buffer messages or switch to alternate communications paths. When buffering messages, the RTU will timestamp e"
         }
       ],
-      "vector_ms": 44.89,
-      "rerank_ms": 387.69
+      "vector_ms": 35.58,
+      "rerank_ms": 260.12
     },
     {
       "id": "cd-none-en-03",
@@ -1964,8 +1964,8 @@
           "text": "# OPC Unified Architecture OPC Unified Architecture (OPC UA) is a cross-platform, open-source, IEC62541 standard for data exchange from sensors to cloud applica"
         }
       ],
-      "vector_ms": 49.57,
-      "rerank_ms": 263.59
+      "vector_ms": 33.5,
+      "rerank_ms": 193.87
     },
     {
       "id": "cd-none-en-04",
@@ -1999,8 +1999,8 @@
           "text": "The number of QR codes included in phishing emails rose from 8 million in January 2026 to 19 million in March 2026. QR codes provide a way of circumventing text"
         }
       ],
-      "vector_ms": 43.55,
-      "rerank_ms": 270.91
+      "vector_ms": 24.86,
+      "rerank_ms": 245.63
     },
     {
       "id": "cd-none-zh-05",
@@ -2034,8 +2034,8 @@
           "text": "A mobile device with a built-in camera, such as a smartphone, can function as this type of barcode reader using specialized software. The barcode was invented b"
         }
       ],
-      "vector_ms": 36.3,
-      "rerank_ms": 279.81
+      "vector_ms": 31.42,
+      "rerank_ms": 252.33
     },
     {
       "id": "cd-none-en-06",
@@ -2069,8 +2069,8 @@
           "text": "### Modicon In 1968, GM Hydramatic, the automatic transmission division of General Motors, issued a request for proposals for an electronic replacement for hard"
         }
       ],
-      "vector_ms": 36.97,
-      "rerank_ms": 261.57
+      "vector_ms": 32.7,
+      "rerank_ms": 253.83
     },
     {
       "id": "cd-none-en-07",
@@ -2104,8 +2104,8 @@
           "text": "The red phase is reserved exclusively for class C real-time data, in the orange phase the time-critical messages are transmitted and in the green phase the othe"
         }
       ],
-      "vector_ms": 33.86,
-      "rerank_ms": 354.67
+      "vector_ms": 32.2,
+      "rerank_ms": 292.06
     },
     {
       "id": "cd-none-mixed-08",
@@ -2139,8 +2139,702 @@
           "text": "128A (Code Set A) – ASCII characters 00 to 95 (0–9, A–Z and control codes), special characters, and FNC 1–4 128B (Code Set B) – ASCII characters 32 to 127 (0–9,"
         }
       ],
-      "vector_ms": 39.54,
-      "rerank_ms": 346.36
+      "vector_ms": 26.21,
+      "rerank_ms": 293.79
+    },
+    {
+      "id": "wu-para-zh-01",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "zh",
+      "question": "如果 PLC 本身的扫描周期太慢，跟不上编码器的高速脉冲计数，现场一般怎么解决？",
+      "query": "How is high-speed encoder pulse counting handled when a PLC's own scan cycle is too slow?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.3009,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.3009,
+          "text": "Special-purpose I/O modules may be used where the scan time of the PLC is too long to allow predictable performance. Precision timing modules, or counter module"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.3625,
+          "text": "This allows even a relatively slow PLC to still interpret the counted values to control a machine, as the accumulation of pulses is done by a dedicated module t"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.3101,
+          "text": "Read inputs Execute the program Write outputs The program follows the sequence of instructions. It typically takes a time span of tens of milliseconds for the p"
+        }
+      ],
+      "vector_ms": 37.93,
+      "rerank_ms": 256.76
+    },
+    {
+      "id": "wu-para-en-02",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "en",
+      "question": "When a Modbus slave receives a corrupted message that fails its CRC or parity check, what does it send back to the master?",
+      "query": "When a Modbus slave receives a corrupted message that fails its CRC or parity check, what does it send back to the master?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.413,
+      "ranks": {
+        "vector": [
+          null
+        ],
+        "rerank": [
+          null
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Modbus.md",
+          "distance": 0.4416,
+          "text": "In unicast mode, the master will initiate a request to a single slave with a specific address. Upon receiving and finishing the request, the slave will respond "
+        },
+        {
+          "source": "Modbus.md",
+          "distance": 0.4585,
+          "text": "The (Modbus Organization) is using \"client-server\" to describe Modbus communications, characterized by communication between [client device (s), which initiates"
+        },
+        {
+          "source": "Modbus.md",
+          "distance": 0.4547,
+          "text": "Address is slave address PDU is defined identically to the PDU of Modbus Application protocol The Error check field with CRC/LRC: The error check methods depend"
+        }
+      ],
+      "vector_ms": 35.75,
+      "rerank_ms": 337.46
+    },
+    {
+      "id": "wu-para-zh-03",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "zh",
+      "question": "明明二维码的破损面积远小于 30% 的纠错上限，为什么读码器有时候还是完全扫不出来？",
+      "query": "Why can a QR code fail to scan even when the damaged area is well below its 30% error-correction limit?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.2294,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "QR_code.md",
+          "distance": 0.2294,
+          "text": "Because these elements must be read before error correction can be applied, if damage obliterates one of the corner finder patterns, standard scanners will fail"
+        },
+        {
+          "source": "QR_code.md",
+          "distance": 0.2478,
+          "text": "#### Damage tolerance and limitations While a Level H QR code can theoretically lose up to 30% of its total codewords and still scan, whether a damaged code act"
+        },
+        {
+          "source": "QR_code.md",
+          "distance": 0.3165,
+          "text": "QR codes incorporate Reed–Solomon error correction to ensure that the code remains readable even if it is partially damaged. When Denso Wave originally develope"
+        }
+      ],
+      "vector_ms": 31.54,
+      "rerank_ms": 288.61
+    },
+    {
+      "id": "wu-para-mixed-04",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "mixed",
+      "question": "Profinet Class B 设备在现场更换备件时，靠什么机制能自动分配地址而不需要手动重新配置？",
+      "query": "What mechanism lets a replacement Profinet Class B device get its address automatically, without manual reconfiguration?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.3848,
+      "ranks": {
+        "vector": [
+          2
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Profinet.md",
+          "distance": 0.4103,
+          "text": "If the network topology is known, automatic addressing of the nodes can be activated by their position in the topology. This considerably simplifies device repl"
+        },
+        {
+          "source": "Profinet.md",
+          "distance": 0.471,
+          "text": "Likewise, the Link Layer Discovery Protocol (LLDP) for neighborhood detection including the extensions for Profinet must be supported by all Class B devices. Th"
+        },
+        {
+          "source": "Profinet.md",
+          "distance": 0.3848,
+          "text": "Address resolution: A Profinet IO-Device is identified on the Profinet network by its station name. Connection establishment, parameterization and alarm handlin"
+        }
+      ],
+      "vector_ms": 35.91,
+      "rerank_ms": 307.87
+    },
+    {
+      "id": "wu-para-en-05",
+      "author": "wu",
+      "category": "paraphrase",
+      "language": "en",
+      "question": "Which interfaces allow industrial vision cameras to plug straight into a computer without needing a frame grabber card?",
+      "query": "Which interfaces allow industrial vision cameras to plug straight into a computer without needing a frame grabber card?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.3831,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.3831,
+          "text": "When separated, the connection may be made to specialized intermediate hardware, a custom processing appliance, or a frame grabber within a computer using eithe"
+        },
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.3942,
+          "text": "### Imaging The imaging device (e.g. camera) can either be separate from the main image processing unit or combined with it in which case the combination is gen"
+        },
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.5911,
+          "text": "ts of industrial automation and similar application areas. The term is also used in a broader sense by trade shows and trade groups such as the Automated Imagin"
+        }
+      ],
+      "vector_ms": 33.54,
+      "rerank_ms": 252.08
+    },
+    {
+      "id": "wu-cross-zh-01",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "zh",
+      "question": "安全 PLC 衡量安全等级的标准叫什么？通过 Profinet 的 Profisafe 通信最高可以支持到该标准的第几级？",
+      "query": "What standard measures the safety level of safety PLCs, and up to what level does Profisafe over Profinet support it?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.21,
+      "ranks": {
+        "vector": [
+          3,
+          1
+        ],
+        "rerank": [
+          3,
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Profinet.md",
+          "distance": 0.2133,
+          "text": "Profisafe defines how safety-related devices (emergency stop buttons, light grids, overfill prevention devices, ...) communicate with safety controllers via Pro"
+        },
+        {
+          "source": "Profinet.md",
+          "distance": 0.21,
+          "text": "### Functional safety: Profisafe Profisafe defines how safety-related devices (emergency stop buttons, light grids, overfill prevention devices, ...) communicat"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.3635,
+          "text": "## Safety PLCs Safety PLCs can be either a standalone device or safety-rated hardware and functionality added to existing controller architectures (Allen-Bradle"
+        }
+      ],
+      "vector_ms": 33.25,
+      "rerank_ms": 310.6
+    },
+    {
+      "id": "wu-cross-en-02",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "en",
+      "question": "Which error-correction algorithm is shared by QR codes and Data Matrix ECC 200, and what maximum percentage of damage can Data Matrix ECC 200 still recover from?",
+      "query": "Which error-correction algorithm is shared by QR codes and Data Matrix ECC 200, and what maximum percentage of damage can Data Matrix ECC 200 still recover from?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.3075,
+      "ranks": {
+        "vector": [
+          7,
+          1
+        ],
+        "rerank": [
+          6,
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Data_Matrix.md",
+          "distance": 0.3075,
+          "text": "ECC 200, the newer version of Data Matrix, uses Reed–Solomon codes for error and erasure recovery. ECC 200 allows the routine reconstruction of the entire encod"
+        },
+        {
+          "source": "Data_Matrix.md",
+          "distance": 0.3133,
+          "text": "### Data Matrix ECC 200 ECC 200, the newer version of Data Matrix, uses Reed–Solomon codes for error and erasure recovery. ECC 200 allows the routine reconstruc"
+        },
+        {
+          "source": "Data_Matrix.md",
+          "distance": 0.3537,
+          "text": "(Note: The modules may be round or square- no specific shape is defined in the standard. For example, dot-peened cells are generally round.) Data Matrix has an "
+        }
+      ],
+      "vector_ms": 30.54,
+      "rerank_ms": 356.13
+    },
+    {
+      "id": "wu-cross-mixed-03",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "mixed",
+      "question": "Modbus 协议本身是否提供防未授权指令的安全机制？相比之下，OPC UA 的身份认证（authentication）专门使用什么证书？",
+      "query": "Does the Modbus protocol itself provide security against unauthorized commands, and what certificates does OPC UA use exclusively for authentication?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.4084,
+      "ranks": {
+        "vector": [
+          9,
+          null
+        ],
+        "rerank": [
+          1,
+          null
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Modbus.md",
+          "distance": 0.4553,
+          "text": "Since Modbus is a client/server (formerly master/slave) protocol, there is no way for a field device to get data by the event handler mechanism (except over Eth"
+        },
+        {
+          "source": "OPC_Unified_Architecture.md",
+          "distance": 0.4343,
+          "text": "OPC Unified Architecture (OPC UA) is a cross-platform, open-source, IEC62541 standard for data exchange from sensors to cloud applications developed by the OPC "
+        },
+        {
+          "source": "Modbus.md",
+          "distance": 0.4084,
+          "text": "Modbus is a fieldbus, an industrial computer networking protocol. It was originally designed for use with programmable logic controllers (PLCs), but has become "
+        }
+      ],
+      "vector_ms": 35.42,
+      "rerank_ms": 276.08
+    },
+    {
+      "id": "wu-cross-zh-04",
+      "author": "wu",
+      "category": "cross_doc",
+      "language": "zh",
+      "question": "2010 年 6 月曝光、让行业开始重视 PLC 安全的蠕虫病毒叫什么？它具体攻击的是哪款 SCADA 系统？",
+      "query": "What computer worm discovered in June 2010 brought attention to PLC security, and which SCADA system did it attack?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.3151,
+      "ranks": {
+        "vector": [
+          3,
+          1
+        ],
+        "rerank": [
+          2,
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "SCADA.md",
+          "distance": 0.3151,
+          "text": "In June 2010, anti-virus security company VirusBlokAda reported the first detection of malware that attacks SCADA systems (Siemens' WinCC/PCS 7 systems) running"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.373,
+          "text": "## Security In his book from 1998, E. A. Parr pointed out that even though most programmable controllers require physical keys and passwords, the lack of strict"
+        },
+        {
+          "source": "SCADA.md",
+          "distance": 0.3379,
+          "text": "In electric and gas utility SCADA systems, the vulnerability of the large installed base of wired and wireless serial communications links is addressed in some "
+        }
+      ],
+      "vector_ms": 34.11,
+      "rerank_ms": 268.84
+    },
+    {
+      "id": "wu-num-zh-01",
+      "author": "wu",
+      "category": "numeric",
+      "language": "zh",
+      "question": "一条 Modbus 串口总线上最多可以连接多少个从站（slave）设备？",
+      "query": "What is the maximum number of slave devices allowed on a Modbus serial line bus?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.2247,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Modbus.md",
+          "distance": 0.2247,
+          "text": "The (Modbus Organization) is using \"client-server\" to describe Modbus communications, characterized by communication between [client device (s), which initiates"
+        },
+        {
+          "source": "Modbus.md",
+          "distance": 0.3941,
+          "text": "## Modbus over Serial Line protocol Modbus standard also defines Modbus over Serial Line, a protocol over the data link layer of the OSI model for the Modbus ap"
+        },
+        {
+          "source": "Modbus.md",
+          "distance": 0.4271,
+          "text": "With Modbus over Serial Line, client's role is implemented by master, and the server's role is implemented by slave. The organization's naming convention invert"
+        }
+      ],
+      "vector_ms": 33.94,
+      "rerank_ms": 317.62
+    },
+    {
+      "id": "wu-num-en-02",
+      "author": "wu",
+      "category": "numeric",
+      "language": "en",
+      "question": "What is the maximum switching time of Profinet's Media Redundancy Protocol (MRP) in a ring topology?",
+      "query": "What is the maximum switching time of Profinet's Media Redundancy Protocol (MRP) in a ring topology?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.2008,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Profinet.md",
+          "distance": 0.2008,
+          "text": "#### Media redundancy Profinet offers two media redundancy solutions. The Media Redundancy Protocol (MRP) allows the creation of a protocol-independent ring top"
+        },
+        {
+          "source": "Profinet.md",
+          "distance": 0.3017,
+          "text": "How the two IO-Controllers synchronize their tasks is not defined in Profinet and is implemented differently by the various manufacturers offering redundant con"
+        },
+        {
+          "source": "Profinet.md",
+          "distance": 0.435,
+          "text": "In the MRPD, the cyclic real-time data is transmitted in both directions in the ring-shaped topology. A time stamp in the data packet allows the receiver to rem"
+        }
+      ],
+      "vector_ms": 33.45,
+      "rerank_ms": 311.64
+    },
+    {
+      "id": "wu-num-mixed-03",
+      "author": "wu",
+      "category": "numeric",
+      "language": "mixed",
+      "question": "Code 128 条码左右两侧的 quiet zone 最小宽度要求是多少？",
+      "query": "What is the minimum required width of the quiet zone on the left and right sides of a Code 128 barcode?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.2271,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Code_128.md",
+          "distance": 0.2271,
+          "text": "128A (Code Set A) – ASCII characters 00 to 95 (0–9, A–Z and control codes), special characters, and FNC 1–4 128B (Code Set B) – ASCII characters 32 to 127 (0–9,"
+        },
+        {
+          "source": "Code_128.md",
+          "distance": 0.3503,
+          "text": "The shifts are done using code points 98 and 99 in code sets A and B, 100 in code sets A and C and 101 in code sets B and C to switch between them): 128A (Code "
+        },
+        {
+          "source": "Code_128.md",
+          "distance": 0.3892,
+          "text": "Quiet zone Start symbol Encoded data Check symbol (mandatory) Stop symbol Final bar (often considered part of the stop symbol) Quiet zone The check symbol is ca"
+        }
+      ],
+      "vector_ms": 35.95,
+      "rerank_ms": 330.29
+    },
+    {
+      "id": "wu-direct-zh-01",
+      "author": "wu",
+      "category": "direct",
+      "language": "zh",
+      "question": "在 IEC 61131-3 标准的第三版中，哪一种 PLC 编程语言被废弃（deprecated）了？",
+      "query": "Which PLC programming language was deprecated in the third edition of the IEC 61131-3 standard?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.2095,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.2095,
+          "text": "As of 2015, the majority of PLC systems adhere to the IEC 61131-3 standard that defines two textual programming languages: Structured Text (similar to Pascal) a"
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.382,
+          "text": "Allen-Bradley (now a brand owned by Rockwell Automation) went on to become the dominant PLC manufacturer in the United States during his tenure. Struger played "
+        },
+        {
+          "source": "Programmable_logic_controller.md",
+          "distance": 0.3542,
+          "text": "But rapid expansion of the personal computer industry in the early 1980s, the abbreviation \"PC\" was rapidly and universally accepted as a reference to \"Personal"
+        }
+      ],
+      "vector_ms": 32.57,
+      "rerank_ms": 287.45
+    },
+    {
+      "id": "wu-direct-en-02",
+      "author": "wu",
+      "category": "direct",
+      "language": "en",
+      "question": "What is the most commonly used method for 3D imaging in machine vision?",
+      "query": "What is the most commonly used method for 3D imaging in machine vision?",
+      "should_answer": true,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.2726,
+      "ranks": {
+        "vector": [
+          1
+        ],
+        "rerank": [
+          1
+        ]
+      },
+      "top3_rerank": [
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.2726,
+          "text": "Though the vast majority of machine vision applications are solved using two-dimensional imaging, machine vision applications utilizing 3D imaging are a growing"
+        },
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.3191,
+          "text": "In machine vision this is accomplished with a scanning motion, either by moving the workpiece, or by moving the camera & laser imaging system. The line is viewe"
+        },
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.3478,
+          "text": "Other 3D methods used for machine vision are time of flight and grid based. One method is grid array based systems using pseudorandom structured light system as"
+        }
+      ],
+      "vector_ms": 33.21,
+      "rerank_ms": 263.84
+    },
+    {
+      "id": "wu-none-zh-01",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "zh",
+      "question": "西门子 S7-1500 PLC 的 Profinet 接口最多支持连接多少个 IO-Device？",
+      "query": "How many IO-Devices can a Siemens S7-1500 PLC Profinet interface support at most?",
+      "should_answer": false,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.4335,
+      "ranks": {
+        "vector": [],
+        "rerank": []
+      },
+      "top3_rerank": [
+        {
+          "source": "Profinet.md",
+          "distance": 0.4335,
+          "text": "In the following year, the extension with isochronous transmission follows, which makes Profinet IO suitable for motion control applications. Profisafe is adapt"
+        },
+        {
+          "source": "Profinet.md",
+          "distance": 0.4791,
+          "text": "### Overview Profinet implements the interfacing to peripherals. It defines the communication with field connected peripheral devices. Its basis is a cascading "
+        },
+        {
+          "source": "Profinet.md",
+          "distance": 0.5038,
+          "text": "### System structure A minimal Profinet IO-System consists of at least one IO-Controller that controls one or more IO-Devices. In addition, one or more IO-Super"
+        }
+      ],
+      "vector_ms": 31.51,
+      "rerank_ms": 308.73
+    },
+    {
+      "id": "wu-none-en-02",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "en",
+      "question": "What termination resistor value is required at both ends of an RS-485 bus for Modbus RTU?",
+      "query": "What termination resistor value is required at both ends of an RS-485 bus for Modbus RTU?",
+      "should_answer": false,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.4583,
+      "ranks": {
+        "vector": [],
+        "rerank": []
+      },
+      "top3_rerank": [
+        {
+          "source": "Modbus.md",
+          "distance": 0.4583,
+          "text": "Address is slave address PDU is defined identically to the PDU of Modbus Application protocol The Error check field with CRC/LRC: The error check methods depend"
+        },
+        {
+          "source": "Modbus.md",
+          "distance": 0.4788,
+          "text": "TIA/EIA-232-E (RS232) can also be used but is limited to point-to-point short-range communication. MODBUS over Serial Line has two transmission modes RTU and AS"
+        },
+        {
+          "source": "Modbus.md",
+          "distance": 0.5203,
+          "text": "Modbus standards or buses include: TCP/IP over Ethernet Asynchronous serial communication in a wide range of standards, technologies: EIA/TIA-232-E, EIA-422, EI"
+        }
+      ],
+      "vector_ms": 36.44,
+      "rerank_ms": 376.19
+    },
+    {
+      "id": "wu-none-mixed-03",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "mixed",
+      "question": "基恩士（Keyence）SR-X 系列读码器的 IP 防护等级是多少？",
+      "query": "What is the IP ingress protection rating of the Keyence SR-X series barcode reader?",
+      "should_answer": false,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.5264,
+      "ranks": {
+        "vector": [],
+        "rerank": []
+      },
+      "top3_rerank": [
+        {
+          "source": "Universal_Product_Code.md",
+          "distance": 0.5412,
+          "text": "The bars forming the S (start), M (middle), and E (end) guard patterns, are extended downwards by 5 times x-dimension, with a resulting nominal symbol height of"
+        },
+        {
+          "source": "Code_128.md",
+          "distance": 0.5559,
+          "text": "## Specification A Code 128 barcode has seven sections:"
+        },
+        {
+          "source": "Universal_Product_Code.md",
+          "distance": 0.5722,
+          "text": "Since the guard patterns each include two bars, and each of the 12 digits of the UPC-A barcode consists of two bars and two spaces, all UPC-A barcodes consist o"
+        }
+      ],
+      "vector_ms": 32.77,
+      "rerank_ms": 372.29
+    },
+    {
+      "id": "wu-none-zh-04",
+      "author": "wu",
+      "category": "no_answer",
+      "language": "zh",
+      "question": "在机器视觉打光选型中，检测反光金属表面划痕应该优先选用哪种光源？",
+      "query": "In machine vision lighting selection, which type of illumination should be used to inspect scratches on reflective metal surfaces?",
+      "should_answer": false,
+      "label_note": "",
+      "candidates": 10,
+      "best_distance": 0.6107,
+      "ranks": {
+        "vector": [],
+        "rerank": []
+      },
+      "top3_rerank": [
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.6336,
+          "text": "# Machine vision Machine vision is the technology and methods used to provide imaging-based automatic inspection and analysis for such applications as automatic"
+        },
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.6202,
+          "text": "Machine vision is the technology and methods used to provide imaging-based automatic inspection and analysis for such applications as automatic inspection, proc"
+        },
+        {
+          "source": "Machine_vision.md",
+          "distance": 0.6386,
+          "text": "ts of industrial automation and similar application areas. The term is also used in a broader sense by trade shows and trade groups such as the Automated Imagin"
+        }
+      ],
+      "vector_ms": 34.28,
+      "rerank_ms": 271.2
     }
   ]
 }

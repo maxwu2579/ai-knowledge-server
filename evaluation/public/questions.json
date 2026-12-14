@@ -60,14 +60,15 @@
     "rewritten_en": "How many error correction levels does a QR code have?",
     "should_answer": true,
     "expected_keywords": [
-      "four"
+      "four|4"
     ],
     "evidence": [
       {
         "source": "QR_code.md",
         "quote": "defines four selectable levels of error correction"
       }
-    ]
+    ],
+    "label_note": "Keyword widened from \"four\" to \"four|4\" after the blind-set run, where the Chinese answer said \"4 个\"; the answer was correct."
   },
   {
     "id": "ex-crossdoc-en-01",
