@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-14T07:08:43+00:00",
   "environment": {
-    "commit": "7c1babb",
+    "commit": "2a37093",
     "python": "3.12.10",
     "machine": "Windows 11 / Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
     "embedding_model": "all-MiniLM-L6-v2",

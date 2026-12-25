@@ -2,7 +2,7 @@
   "generated": "2026-12-14T07:06:34+00:00",
   "model": "deepseek-v4-flash",
   "base_url": "https://api.deepseek.com/v1",
-  "commit": "7c1babb",
+  "commit": "2a37093",
   "rows": [
     {
       "id": "ex-direct-en-01",

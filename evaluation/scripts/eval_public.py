@@ -304,7 +304,7 @@ def render_report(result: dict) -> str:
     blind = [r for r in answerable if r["author"] == BLIND_AUTHOR]
     if blind:
         out += ["", f"### Blind set (author `{BLIND_AUTHOR}`)", "",
-                "Written without querying the system and committed (7c1babb) before its first run. "
+                "Written without querying the system and committed (2a37093) before its first run. "
                 "The other questions were drafted while the evaluation was being built.", ""]
         bgroups = [("all", blind)]
         bgroups += [(f"category: {c}", [r for r in blind if r["category"] == c]) for c in CATEGORIES if c != "no_answer"]

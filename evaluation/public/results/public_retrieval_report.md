@@ -1,6 +1,6 @@
 # Public Retrieval Evaluation
 
-Generated `2026-12-14T07:08:43+00:00` on commit `7c1babb`.
+Generated `2026-12-14T07:08:43+00:00` on commit `2a37093`.
 
 Retrieval only: no LLM is called, so this measures whether the right evidence reaches the model, not answer quality. Chinese and mixed questions use their hand-written `rewritten_en` query.
 
@@ -43,7 +43,7 @@ Both configs rank the same ≤ 10 candidates, so they share the same Hit@10.
 
 ### Blind set (author `wu`)
 
-Written without querying the system and committed (7c1babb) before its first run. The other questions were drafted while the evaluation was being built.
+Written without querying the system and committed (2a37093) before its first run. The other questions were drafted while the evaluation was being built.
 
 | Group | n | Config | Hit@1 | Hit@3 | Hit@5 | Evidence Recall@5 | MRR@10 |
 |---|---:|---|---:|---:|---:|---:|---:|

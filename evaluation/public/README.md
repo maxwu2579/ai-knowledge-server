@@ -48,7 +48,7 @@ Answer quality and refusals depend on the LLM, so they are a separate end-to-end
 - `claude-draft` (49): drafted with an AI assistant (Claude) from the corpus while the evaluation was
   being built. Every evidence quote is checked against the corpus by `--check`.
 - `wu` (18): the blind set. Written without querying the system, mostly from the middle and later
-  sections of the articles, and committed in `7c1babb` before its first run. Before that commit,
+  sections of the articles, and committed in `2a37093` before its first run. Before that commit,
   five keyword lists were corrected (a bare `IL` or `3` matched almost any answer) and one English
   rewrite that hinted at the answer was reworded.
 

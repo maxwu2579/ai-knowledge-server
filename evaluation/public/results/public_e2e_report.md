@@ -1,6 +1,6 @@
 # Public End-to-End Evaluation
 
-Generated `2026-12-14T07:06:34+00:00` on commit `7c1babb` with model `deepseek-v4-flash`.
+Generated `2026-12-14T07:06:34+00:00` on commit `2a37093` with model `deepseek-v4-flash`.
 
 Each question goes through the production `ask()`: Chinese questions are rewritten to English by the LLM (not the hand-written rewrite used in the retrieval run), then retrieval, then a grounded answer.
 
