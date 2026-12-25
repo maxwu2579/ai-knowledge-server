@@ -7,7 +7,7 @@ Retrieval only: no LLM is called, so this measures whether the right evidence re
 ## Setup
 
 - Corpus: 15 English Wikipedia articles → 900 chunks (see `ATTRIBUTION.md`)
-- Questions: 73 total, 60 answerable, 13 with no answer in the corpus; authors: claude-draft 49, example 6, wu 18
+- Questions: 73 total, 60 answerable, 13 with no answer in the corpus; authors: ai-draft 49, example 6, wu 18
 - Embedding `all-MiniLM-L6-v2`, cosine distance threshold 0.85, top 10 candidates; reranker `cross-encoder/ms-marco-MiniLM-L-6-v2` (loaded: True)
 - Machine: Windows 11 / Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, Python 3.12.10
 
@@ -34,8 +34,8 @@ Both configs rank the same ≤ 10 candidates, so they share the same Hit@10.
 | language: zh | 17 | rerank | 94.1% | 94.1% | 94.1% | 91.2% | 0.941 |
 | language: mixed | 8 | vector | 37.5% | 75.0% | 75.0% | 75.0% | 0.590 |
 | language: mixed | 8 | rerank | 100.0% | 100.0% | 100.0% | 93.8% | 1.000 |
-| author: claude-draft | 41 | vector | 58.5% | 75.6% | 80.5% | 78.0% | 0.692 |
-| author: claude-draft | 41 | rerank | 85.4% | 87.8% | 90.2% | 85.4% | 0.872 |
+| author: ai-draft | 41 | vector | 58.5% | 75.6% | 80.5% | 78.0% | 0.692 |
+| author: ai-draft | 41 | rerank | 85.4% | 87.8% | 90.2% | 85.4% | 0.872 |
 | author: example | 5 | vector | 0.0% | 80.0% | 80.0% | 70.0% | 0.325 |
 | author: example | 5 | rerank | 100.0% | 100.0% | 100.0% | 90.0% | 1.000 |
 | author: wu | 14 | vector | 78.6% | 85.7% | 85.7% | 82.1% | 0.829 |

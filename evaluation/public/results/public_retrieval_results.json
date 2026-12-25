@@ -249,7 +249,7 @@
     },
     {
       "id": "cd-direct-en-01",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "Who is credited with inventing the first PLC?",
@@ -288,7 +288,7 @@
     },
     {
       "id": "cd-direct-zh-02",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "zh",
       "question": "梯形图（ladder logic）这个名字是怎么来的？",
@@ -327,7 +327,7 @@
     },
     {
       "id": "cd-direct-en-03",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "Which IEC standard defines the other PLC programming languages besides ladder logic?",
@@ -366,7 +366,7 @@
     },
     {
       "id": "cd-direct-en-04",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "Who invented the barcode?",
@@ -405,7 +405,7 @@
     },
     {
       "id": "cd-direct-en-05",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "Which organization assigns the digits used in UPC and EAN barcodes?",
@@ -444,7 +444,7 @@
     },
     {
       "id": "cd-direct-en-06",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "What are the four encoding modes of a QR code?",
@@ -483,7 +483,7 @@
     },
     {
       "id": "cd-direct-zh-07",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "zh",
       "question": "Data Matrix 的定位图形（finder pattern）是什么形状？",
@@ -522,7 +522,7 @@
     },
     {
       "id": "cd-direct-en-08",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "Which organization maintains and supports the Profinet standard?",
@@ -561,7 +561,7 @@
     },
     {
       "id": "cd-direct-en-09",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "Which organization manages the EtherNet/IP and CIP technologies?",
@@ -600,7 +600,7 @@
     },
     {
       "id": "cd-direct-mixed-10",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "mixed",
       "question": "OPC UA 支持哪两种 communication pattern？",
@@ -639,7 +639,7 @@
     },
     {
       "id": "cd-direct-en-11",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "en",
       "question": "In Modbus terminology, what is a single-bit physical output called?",
@@ -678,7 +678,7 @@
     },
     {
       "id": "cd-direct-zh-12",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "direct",
       "language": "zh",
       "question": "OCR 属于哪些研究领域？",
@@ -717,7 +717,7 @@
     },
     {
       "id": "cd-para-en-01",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "en",
       "question": "Which carmaker was the very first programmable controller built for?",
@@ -756,7 +756,7 @@
     },
     {
       "id": "cd-para-zh-02",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "zh",
       "question": "PLC 当初是为了取代什么而发明的？",
@@ -795,7 +795,7 @@
     },
     {
       "id": "cd-para-en-03",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "en",
       "question": "Why did engineers write control programs as ladder diagrams instead of learning a language like FORTRAN?",
@@ -834,7 +834,7 @@
     },
     {
       "id": "cd-para-en-04",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "en",
       "question": "What gave the inventors the idea for the thin and thick bar pattern?",
@@ -873,7 +873,7 @@
     },
     {
       "id": "cd-para-zh-05",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "zh",
       "question": "为什么 DCS 里一个处理器坏了，不会让整个工厂都停下来？",
@@ -912,7 +912,7 @@
     },
     {
       "id": "cd-para-en-06",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "en",
       "question": "Which board game influenced the look of the first QR code design?",
@@ -951,7 +951,7 @@
     },
     {
       "id": "cd-para-en-07",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "en",
       "question": "From a licensing point of view, why is Modbus attractive for factories?",
@@ -990,7 +990,7 @@
     },
     {
       "id": "cd-para-mixed-08",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "mixed",
       "question": "Profinet 里负责控制的设备叫什么？被控制的 field device 又叫什么？",
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "cd-para-en-09",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "en",
       "question": "Which older Windows-only technology was OPC UA meant to move away from?",
@@ -1068,7 +1068,7 @@
     },
     {
       "id": "cd-para-en-10",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "paraphrase",
       "language": "en",
       "question": "Apart from automatic inspection, what can factories use machine vision for?",
@@ -1107,7 +1107,7 @@
     },
     {
       "id": "cd-num-zh-01",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "zh",
       "question": "UPC-A 条码由多少位数字组成？",
@@ -1146,7 +1146,7 @@
     },
     {
       "id": "cd-num-en-02",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "en",
       "question": "In what year was the barcode patented in the US?",
@@ -1185,7 +1185,7 @@
     },
     {
       "id": "cd-num-en-03",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "en",
       "question": "What is the largest symbol size in Data Matrix ECC 200?",
@@ -1224,7 +1224,7 @@
     },
     {
       "id": "cd-num-zh-04",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "zh",
       "question": "一个 Data Matrix 最多能存多少个字母数字字符？",
@@ -1263,7 +1263,7 @@
     },
     {
       "id": "cd-num-en-05",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "en",
       "question": "What share of the industrial Ethernet market was EtherNet/IP estimated to have?",
@@ -1302,7 +1302,7 @@
     },
     {
       "id": "cd-num-en-06",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "en",
       "question": "When was the first version of OPC Unified Architecture released?",
@@ -1341,7 +1341,7 @@
     },
     {
       "id": "cd-num-en-07",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "en",
       "question": "At what time of day was the first UPC-marked item scanned at a retail checkout?",
@@ -1380,7 +1380,7 @@
     },
     {
       "id": "cd-num-en-08",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "en",
       "question": "How many corporate members does ODVA have?",
@@ -1419,7 +1419,7 @@
     },
     {
       "id": "cd-num-zh-09",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "zh",
       "question": "Modbus 的权利是哪一年转交给 Modbus Organization 的？",
@@ -1458,7 +1458,7 @@
     },
     {
       "id": "cd-num-en-10",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "en",
       "question": "What contrast ratio is enough for a Data Matrix code to be read?",
@@ -1497,7 +1497,7 @@
     },
     {
       "id": "cd-num-mixed-11",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "numeric",
       "language": "mixed",
       "question": "和 Data Matrix 有关的 US patent 5,612,524 是哪一年到期的？",
@@ -1536,7 +1536,7 @@
     },
     {
       "id": "cd-cross-en-01",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "en",
       "question": "Which barcode made barcodes commercially successful in supermarkets, and whose proposal was chosen for its design?",
@@ -1577,7 +1577,7 @@
     },
     {
       "id": "cd-cross-en-02",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "en",
       "question": "Which industrial Ethernet standards are managed by ODVA and by Profibus & Profinet International, respectively?",
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "cd-cross-zh-03",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "zh",
       "question": "QR 码和 Data Matrix 都属于哪一类码？",
@@ -1659,7 +1659,7 @@
     },
     {
       "id": "cd-cross-en-04",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "en",
       "question": "Which protocol is often used between a SCADA supervisory computer and remote terminal units, and which PLC maker created it?",
@@ -1700,7 +1700,7 @@
     },
     {
       "id": "cd-cross-mixed-05",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "mixed",
       "question": "GS1-128 是哪种条码的子集？UPC 的号码又是由哪个组织分配的？",
@@ -1741,7 +1741,7 @@
     },
     {
       "id": "cd-cross-en-06",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "en",
       "question": "At which level of a SCADA system do PLCs sit, and what kind of real-time system is a PLC?",
@@ -1782,7 +1782,7 @@
     },
     {
       "id": "cd-cross-zh-07",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "zh",
       "question": "OCR 和机器视觉分别和计算机视觉是什么关系？",
@@ -1823,7 +1823,7 @@
     },
     {
       "id": "cd-cross-en-08",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "cross_doc",
       "language": "en",
       "question": "Which code was invented for labelling automobile parts, and what product carried the first UPC ever scanned at a checkout?",
@@ -1864,7 +1864,7 @@
     },
     {
       "id": "cd-none-en-01",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "en",
       "question": "What did a Modicon 084 cost when it was first sold?",
@@ -1899,7 +1899,7 @@
     },
     {
       "id": "cd-none-zh-02",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "zh",
       "question": "三菱 FX5U PLC 最多支持多少个 I/O 点？",
@@ -1934,7 +1934,7 @@
     },
     {
       "id": "cd-none-en-03",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "en",
       "question": "What is the default TCP port number for OPC UA?",
@@ -1969,7 +1969,7 @@
     },
     {
       "id": "cd-none-en-04",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "en",
       "question": "How many QR codes are scanned worldwide every day?",
@@ -2004,7 +2004,7 @@
     },
     {
       "id": "cd-none-zh-05",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "zh",
       "question": "SICK 公司生产哪些型号的读码器？",
@@ -2039,7 +2039,7 @@
     },
     {
       "id": "cd-none-en-06",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "en",
       "question": "Who was the first CEO of the Modbus Organization?",
@@ -2074,7 +2074,7 @@
     },
     {
       "id": "cd-none-en-07",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "en",
       "question": "What is the maximum cable length of an EtherNet/IP segment?",
@@ -2109,7 +2109,7 @@
     },
     {
       "id": "cd-none-mixed-08",
-      "author": "claude-draft",
+      "author": "ai-draft",
       "category": "no_answer",
       "language": "mixed",
       "question": "Code 128 扫描器的 typical 读取距离是多少？",

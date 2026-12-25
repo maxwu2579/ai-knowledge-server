@@ -21,7 +21,7 @@ Each question goes through the production `ask()`: Chinese questions are rewritt
 | language: en | 36/42 |
 | language: zh | 20/21 |
 | language: mixed | 10/10 |
-| author: claude-draft | 43/49 (answerable 35/41, no answer 8/8) |
+| author: ai-draft | 43/49 (answerable 35/41, no answer 8/8) |
 | author: example | 6/6 (answerable 5/5, no answer 1/1) |
 | author: wu | 17/18 (answerable 13/14, no answer 4/4) |
 

@@ -45,7 +45,7 @@ Answer quality and refusals depend on the LLM, so they are a separate end-to-end
 ## Who wrote the questions
 
 - `example` (6): written to test the pipeline.
-- `claude-draft` (49): drafted with an AI assistant (Claude) from the corpus while the evaluation was
+- `ai-draft` (49): drafted with an AI assistant from the corpus while the evaluation was
   being built. Every evidence quote is checked against the corpus by `--check`.
 - `wu` (18): the blind set. Written without querying the system, mostly from the middle and later
   sections of the articles, and committed in `2a37093` before its first run. Before that commit,
